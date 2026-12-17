@@ -1967,7 +1967,8 @@
       document.getElementById('screen-togyz')?.classList.add('hidden');
       stopKokBoruGame();
       document.getElementById('screen-kokboru')?.classList.add('hidden');
-      if (hud) hud.classList.remove('hidden');
+      // Верхняя панель с именем, звёздами и счётчиком дасторкону нужна только в режиме Айым.
+      if (hud) hud.classList.toggle('hidden', state.character === 'akyl');
     
       // Обновление персонажа — вспомогательное действие.
       try {
@@ -2349,7 +2350,8 @@
       stopKokBoruGame();
       stopKuroshGame();
       document.getElementById(screenId)?.classList.remove('hidden');
-      document.getElementById('top-hud')?.classList.remove('hidden');
+      // В режиме Акыла верхняя панель «Дастаркон» не используется.
+      document.getElementById('top-hud')?.classList.toggle('hidden', state.character === 'akyl');
     }
     function showGameRules(gameKey) {
       pendingRulesGame = gameKey;
@@ -2360,6 +2362,7 @@
       document.getElementById('game-rules-overlay').classList.remove('hidden');
     }
     // Повторный запуск национальных игр без повторного открытия правил.
+
     function replayOrdoGame() {
       resetOrdoGame();
       if (ordoTurn === 'computer') scheduleOrdoAi();
