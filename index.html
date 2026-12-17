@@ -156,7 +156,11 @@
 
     #screen-start,
     #screen-hub,
-    #screen-cook {
+    #screen-cook,
+    #screen-games,
+    #screen-ordo,
+    #screen-togyz,
+    #screen-kokboru {
       width: 100%;
     }
 
@@ -226,7 +230,10 @@
 
       #screen-start,
       #screen-hub,
-      #screen-cook {
+      #screen-cook,
+      #screen-games,
+      #screen-ordo,
+      #screen-kokboru {
         margin-block: 0.25rem 1rem;
       }
 
@@ -458,7 +465,261 @@
         transition-duration: 0.01ms !important;
       }
     }
-  </style>
+  
+
+    /* Small-screen team key: explain the colors without crowding the riders. */
+    .kb-team-legend { display: none; }
+    @media (max-width: 767px) {
+      #screen-kokboru .kb-team-legend {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        margin: 0 auto 8px;
+        font-size: 11px;
+        line-height: 1.2;
+        font-weight: 900;
+        color: #451a03;
+      }
+      #screen-kokboru .kb-team-legend__item { display: inline-flex; align-items: center; gap: 5px; }
+      #screen-kokboru .kb-team-legend__dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid #fff7ed; }
+      #screen-kokboru .kb-team-legend__item--player .kb-team-legend__dot { background: #b91c1c; }
+      #screen-kokboru .kb-team-legend__item--opponent .kb-team-legend__dot { background: #1e3a8a; }
+    }
+
+    /* Kok Boru side stamina meter and bottom-right whip control */
+    .kb-game-stage { display: grid; grid-template-columns: minmax(0, 1fr) 76px; gap: 10px; align-items: stretch; }
+    .kb-field-wrap { min-width: 0; display: flex; align-items: center; }
+    #kokboru-canvas { display: block; width: 100%; height: auto; border-radius: 0.75rem; touch-action: none; }
+    .kb-side-controls { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; padding: 4px 0; }
+    .kb-stamina-panel { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: flex-start; gap: 7px; width: 100%; color: #fef3c7; }
+    .kb-stamina-title { font-size: 9px; line-height: 1.1; font-weight: 900; text-align: center; writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: .04em; }
+    .kb-stamina-number { font-size: 12px; font-weight: 900; color: #fde68a; }
+    .kb-stamina-track { position: relative; width: 24px; flex: 1; min-height: 130px; max-height: 270px; overflow: hidden; border: 2px solid #f59e0b; border-radius: 999px; background: #78350f; display: flex; align-items: flex-end; }
+    .kb-stamina-fill { width: 100%; min-height: 0; border-radius: 999px; background: linear-gradient(0deg, #16a34a 0%, #84cc16 100%); transition: height .12s linear; }
+    .kb-boost { width: 100%; min-height: 62px; padding: 8px 3px; border-radius: 14px; font-size: 11px; line-height: 1.2; font-weight: 900; white-space: normal; }
+    .kb-boost:disabled { opacity: .45; filter: grayscale(.5); cursor: not-allowed; }
+    @media (max-width: 480px) {
+      .kb-game-stage { grid-template-columns: minmax(0, 1fr) 58px; gap: 6px; padding: 6px; }
+      .kb-stamina-track { width: 19px; min-height: 105px; }
+      .kb-stamina-title { font-size: 8px; }
+      .kb-boost { min-height: 58px; font-size: 9px; }
+    }
+
+
+    #kurosh-canvas { display:block; width:100%; height:auto; border-radius:.75rem; touch-action:none; }
+    .kb-control { width:48px; height:48px; border:2px solid #b45309; border-radius:13px; background:#fef3c7; color:#7f1d1d; font-weight:900; font-size:20px; box-shadow:0 3px 0 #92400e; touch-action:none; user-select:none; }
+    .kb-control.is-pressed { transform:translateY(2px); box-shadow:0 1px 0 #92400e; background:#fde68a; }
+    .kb-control:active { background:#fde68a; }
+    [data-ku-dir] { touch-action:none; }
+
+    @keyframes ordoArmSwing { 0% { transform: rotate(0deg); } 35% { transform: rotate(-95deg); } 65% { transform: rotate(35deg); } 100% { transform: rotate(0deg); } }
+    .ordo-arm-swing { transform-box: fill-box; transform-origin: 0 0; animation: ordoArmSwing .85s ease-in-out forwards; }
+
+
+    /* Compact portrait layout for Ordo and Kok Boru game screens */
+    #screen-ordo,
+    #screen-kokboru {
+      width: min(100%, 760px);
+      max-width: 760px;
+      margin-inline: auto;
+    }
+
+    #screen-ordo > .kyrgyz-card,
+    #screen-kokboru > .kyrgyz-card {
+      width: 100%;
+      min-width: 0;
+      padding: clamp(0.7rem, 2vw, 1.25rem);
+    }
+
+    /* Keep Ordo's whole interface narrow and stacked instead of spreading it across the screen. */
+    #screen-ordo .grid.grid-cols-1.lg\:grid-cols-3 {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    #screen-ordo .lg\:col-span-2 {
+      grid-column: auto !important;
+      width: min(100%, 560px);
+      margin-inline: auto;
+    }
+
+    #screen-ordo .grid.grid-cols-1.lg\:grid-cols-3 > .flex.flex-col {
+      width: min(100%, 560px);
+      margin-inline: auto;
+    }
+
+    #ordo-field {
+      display: block;
+      width: 100%;
+      max-height: 52svh;
+      margin-inline: auto;
+      object-fit: contain;
+    }
+
+    /* Kok Boru already uses a portrait canvas; cap its physical display size. */
+    #screen-kokboru .kb-game-stage {
+      width: min(100%, 620px);
+      margin-inline: auto;
+      grid-template-columns: minmax(0, 1fr) 64px;
+      align-items: center;
+    }
+
+    #screen-kokboru .kb-field-wrap {
+      justify-content: center;
+      min-height: 0;
+    }
+
+    #screen-kokboru #kokboru-canvas {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 58svh;
+      object-fit: contain;
+    }
+
+    #screen-kokboru .kb-stamina-track {
+      max-height: min(34svh, 230px);
+    }
+
+    @media (max-width: 767px) {
+      #screen-ordo,
+      #screen-kokboru {
+        width: min(100%, 620px);
+      }
+
+      #screen-ordo .kyrgyz-card,
+      #screen-kokboru .kyrgyz-card {
+        padding: 0.7rem;
+      }
+
+      #ordo-field {
+        max-height: 44svh;
+      }
+
+      #screen-kokboru .kb-game-stage {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr) 54px;
+        gap: 6px;
+        padding: 6px;
+      }
+
+      #screen-kokboru #kokboru-canvas {
+        max-height: 50svh;
+      }
+    }
+
+
+
+    /* Desktop: Ordo controls on the left, compact playing field on the right. */
+    @media (min-width: 768px) {
+      #screen-ordo {
+        width: min(100%, 1120px);
+        max-width: 1120px;
+      }
+      #screen-ordo .grid.grid-cols-1.lg\:grid-cols-3 {
+        display: grid;
+        grid-template-columns: minmax(260px, 0.82fr) minmax(0, 1.18fr) !important;
+        align-items: start;
+        gap: 1rem;
+      }
+      #screen-ordo .lg\:col-span-2 {
+        grid-column: 2 !important;
+        grid-row: 1;
+        width: 100%;
+        max-width: 590px;
+        margin: 0;
+      }
+      #screen-ordo .grid.grid-cols-1.lg\:grid-cols-3 > .flex.flex-col {
+        grid-column: 1 !important;
+        grid-row: 1;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+      }
+      #ordo-field {
+        width: min(100%, 500px);
+        max-height: 46svh;
+      }
+    }
+
+    /* Kyrgyz Kurosh: keep the whole game compact instead of filling the monitor. */
+    #screen-kurosh {
+      width: min(100%, 900px);
+      max-width: 900px;
+      margin-inline: auto;
+    }
+    #screen-kurosh > .kyrgyz-card {
+      width: 100%;
+      min-width: 0;
+      padding: clamp(0.7rem, 1.8vw, 1.15rem);
+    }
+    #screen-kurosh .kb-game-stage {
+      width: min(100%, 610px);
+      margin-inline: auto;
+      grid-template-columns: minmax(0, 1fr) 62px;
+      gap: 8px;
+      align-items: center;
+    }
+    #screen-kurosh .kb-field-wrap {
+      min-width: 0;
+      justify-content: center;
+    }
+    #screen-kurosh #kurosh-canvas {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 48svh;
+      object-fit: contain;
+    }
+    #screen-kurosh .kb-side-controls {
+      max-height: 48svh;
+    }
+    #screen-kurosh .kb-stamina-panel {
+      min-height: 0;
+    }
+    #screen-kurosh .kb-stamina-track {
+      max-height: min(28svh, 190px);
+      min-height: 90px;
+    }
+    @media (max-width: 767px) {
+      #screen-kurosh {
+        width: min(100%, 620px);
+      }
+      #screen-kurosh .kb-game-stage {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr) 54px;
+        gap: 6px;
+        padding: 6px;
+      }
+      #screen-kurosh #kurosh-canvas {
+        max-height: 46svh;
+      }
+      #screen-kurosh .kb-stamina-track {
+        max-height: 24svh;
+      }
+      /* Джойстик жана ЫКМА баскычы бир горизонталдык катарда турат. */
+      #screen-kurosh #ku-touch-controls {
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        padding-inline: 4px;
+      }
+      #screen-kurosh #ku-move-button {
+        position: static;
+        transform: none;
+        z-index: auto;
+        width: auto;
+        min-width: 104px;
+        min-height: 52px;
+        padding: 10px 14px;
+        font-size: 14px;
+        border-radius: 16px;
+        white-space: nowrap;
+        flex: 0 0 auto;
+      }
+    }
+
+</style>
 </head>
 <body class="min-h-screen flex flex-col justify-between relative text-amber-950">
 
@@ -565,9 +826,9 @@
 
     <!-- Right: Home, Sound Toggle -->
     <div class="flex items-center gap-2">
-      <button onclick="goToHub()" title="Рецепт китепчеси" class="gold-btn text-amber-950 font-extrabold px-3.5 py-2 rounded-2xl shadow-md flex items-center gap-1.5 text-sm sm:text-base">
+      <button onclick="goToCurrentMode()" title="Каармандын менюсу" class="gold-btn text-amber-950 font-extrabold px-3.5 py-2 rounded-2xl shadow-md flex items-center gap-1.5 text-sm sm:text-base">
         <span>📖</span>
-        <span class="hidden sm:inline">Китепче</span>
+        <span class="hidden sm:inline">Меню</span>
       </button>
       <button id="sound-toggle-btn" onclick="toggleSound()" title="Үндү күйгүзүү/өчүрүү" class="bg-amber-950/90 hover:bg-amber-900 text-amber-200 border-2 border-amber-400 p-2.5 rounded-2xl shadow-md text-lg leading-none">
         🔊
@@ -831,6 +1092,250 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== 3. AKYL: NATIONAL GAMES MENU ==================== -->
+    <section id="screen-games" class="hidden w-full max-w-6xl mx-auto pop-in">
+      <div class="kyrgyz-card rounded-3xl p-5 sm:p-8">
+        <div class="text-center mb-6">
+          <div class="text-amber-600 text-sm sm:text-base font-extrabold uppercase tracking-widest mb-2">
+            🇰🇬 Кыргыз элинин мурасы
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-black text-red-900">Улуттук оюндар</h2>
+          <p class="text-amber-800 font-bold mt-2">Акыл менен бирге кыргыздын салттуу оюндарын үйрөнөлү!</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+          <article onclick="startOrdoGame()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();startOrdoGame();}" class="rounded-3xl border-4 border-amber-500 bg-white/90 hover:bg-amber-50 hover:-translate-y-1 cursor-pointer p-5 shadow-lg flex flex-col items-center text-center transition">
+            <div class="text-6xl mb-3">🎯</div>
+            <h3 class="text-2xl font-black text-red-900">Ордо</h3>
+            <p class="text-sm font-bold text-amber-800 mt-2">Хандын ордосун коргогон альчиктерди томпой менен чыгарыңыз.</p>
+            <span class="mt-4 rounded-full bg-green-100 px-4 py-2 text-sm font-extrabold text-green-900">Оюнду баштоо →</span>
+          </article>
+
+          <article onclick="startTogyzGame()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();startTogyzGame();}" class="rounded-3xl border-4 border-amber-500 bg-white/90 hover:bg-amber-50 hover:-translate-y-1 cursor-pointer p-5 shadow-lg flex flex-col items-center text-center transition">
+            <div class="text-6xl mb-3">⚫</div>
+            <h3 class="text-2xl font-black text-red-900">Тогуз коргоол</h3>
+            <p class="text-sm font-bold text-amber-800 mt-2">Эсепке жана стратегияга негизделген оюн.</p>
+            <span class="mt-4 rounded-full bg-green-100 px-4 py-2 text-sm font-extrabold text-green-900">Оюнду баштоо →</span>
+          </article>
+
+          <article onclick="startKokBoruGame()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();startKokBoruGame();}" class="rounded-3xl border-4 border-amber-500 bg-white/90 hover:bg-amber-50 hover:-translate-y-1 cursor-pointer p-5 shadow-lg flex flex-col items-center text-center transition">
+            <div class="text-6xl mb-3">🐎</div>
+            <h3 class="text-2xl font-black text-red-900">Көк бөрү</h3>
+            <p class="text-sm font-bold text-amber-800 mt-2">Ат үстүндөгү улуттук оюн. Акыл компьютерге каршы.</p>
+            <span class="mt-4 rounded-full bg-green-100 px-4 py-2 text-sm font-extrabold text-green-900">Оюнду баштоо →</span>
+          </article>
+
+          <article onclick="startKyrgyzKuroshGame()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();startKyrgyzKuroshGame();}" class="rounded-3xl border-4 border-amber-500 bg-white/90 hover:bg-amber-50 hover:-translate-y-1 cursor-pointer p-5 shadow-lg flex flex-col items-center text-center transition">
+            <div class="text-6xl mb-3">🤼</div>
+            <h3 class="text-2xl font-black text-red-900">Кыргыз күрөш</h3>
+            <p class="text-sm font-bold text-amber-800 mt-2">Акыл компьютерге каршы. Кармашып, атаандашты жыгып упай топтоңуз!</p>
+            <span class="mt-4 rounded-full bg-green-100 px-4 py-2 text-sm font-extrabold text-green-900">Оюнду баштоо →</span>
+          </article>
+        </div>
+
+        <div class="mt-7 flex justify-center">
+          <button onclick="goToStart()" class="gold-btn text-amber-950 font-black px-7 py-3 rounded-2xl shadow-lg">
+            ← Каарманды алмаштыруу
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== ORDO MINI-GAME ==================== -->
+    <section id="screen-ordo" class="hidden w-full max-w-5xl mx-auto pop-in">
+      <div class="kyrgyz-card rounded-3xl p-4 sm:p-7">
+        <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
+          <button onclick="goToGamesMenu()" class="gold-btn text-amber-950 font-black px-4 py-2 rounded-xl">← Оюндар</button>
+          <div class="text-sm font-black text-amber-900">Акыл менен улуттук оюндар 🇰🇬</div>
+        </div>
+        <div class="text-center mb-4">
+          <div class="text-5xl mb-2">🪨</div>
+          <h2 class="text-3xl sm:text-4xl font-black text-red-900">Ордо</h2>
+          <p class="text-sm sm:text-base font-bold text-amber-800 mt-2">Акылдын командасы компьютерге каршы. Ар бир оюнчуга үч сокку берилет.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 bg-amber-950 rounded-3xl p-3 sm:p-4 border-4 border-amber-700">
+            <div class="flex justify-between gap-2 text-amber-100 text-xs sm:text-sm font-extrabold mb-2">
+              <span>🏹 Томпой менен сокку уруңуз</span>
+              <span id="ordo-phase-label">Альчиктер: 68</span>
+            </div>
+            <div class="bg-amber-100 rounded-2xl p-2 sm:p-3">
+              <svg id="ordo-field" viewBox="0 0 360 300" role="img" aria-label="Ордо оюн талаасы. Бросоктун багыты жана күчү төмөнкү жөндөөлөр менен тандалат." class="w-full h-auto rounded-xl touch-manipulation" style="cursor:default;"></svg>
+            </div>
+            <p class="text-amber-100 text-xs font-bold text-center mt-2">Бросоктун бурчун жана күчүн өзгөртүп, томпойдун багытын талаадан көрүңүз.</p>
+          </div>
+          <div class="flex flex-col gap-3">
+            <div class="bg-white/90 border-2 border-amber-400 rounded-2xl p-4">
+              <div class="grid grid-cols-2 gap-3 text-center">
+                <div class="bg-amber-100 rounded-xl p-3"><div class="text-xs font-extrabold text-amber-800">Акылдын упайы</div><div id="ordo-score" class="text-3xl font-black text-red-900">0</div></div>
+                <div class="bg-amber-100 rounded-xl p-3"><div class="text-xs font-extrabold text-amber-800">Калган альчик</div><div id="ordo-shots" class="text-3xl font-black text-red-900">68</div></div>
+              </div>
+              <div class="mt-3 text-sm font-bold text-amber-950" id="ordo-message" aria-live="polite">Акылдын командасы баштайт. Талаадагы альчикти тандаңыз.</div>
+            </div>
+            <div class="bg-white/90 border-2 border-amber-400 rounded-2xl p-4 space-y-4">
+              <div>
+                <div class="flex justify-between items-center text-sm font-black text-amber-950"><label for="ordo-angle">📐 Бросоктун бурчу</label><span id="ordo-angle-value">90°</span></div>
+                <input id="ordo-angle" type="range" min="0" max="180" value="90" step="1" class="w-full mt-2 accent-amber-700" oninput="updateOrdoAim()">
+                <div class="flex justify-between text-xs font-bold text-amber-700"><span>0°</span><span>90°</span><span>180°</span></div>
+              </div>
+              <div>
+                <div class="flex justify-between items-center text-sm font-black text-amber-950"><label for="ordo-power">💪 Күчү</label><span id="ordo-power-value">76%</span></div>
+                <input id="ordo-power" type="range" min="10" max="100" value="76" step="1" class="w-full mt-2 accent-red-700" oninput="updateOrdoAim()">
+                <div class="flex justify-between text-xs font-bold text-amber-700"><span>10%</span><span>100%</span></div>
+              </div>
+              <p class="text-xs font-bold text-amber-800">Кызыл сызык — томпойдун болжолдуу учуу багыты.</p>
+            </div>
+            <button id="ordo-throw-btn" onclick="throwOrdoTompoi()" class="crimson-btn text-white font-black text-lg px-5 py-4 rounded-2xl shadow-lg" disabled>🎯 Томпой менен уруу</button>
+            <button onclick="resetOrdoGame()" class="gold-btn text-amber-950 font-black px-5 py-3 rounded-2xl">↻ Кайра баштоо</button>
+          </div>
+        </div>
+        <div id="ordo-result" class="hidden mt-4 rounded-2xl border-2 border-green-500 bg-green-50 p-4 text-center">
+          <div class="text-2xl font-black text-green-900" id="ordo-result-title">Жеңиш!</div>
+          <p class="font-bold text-green-800 mt-1" id="ordo-result-text"></p>
+          <button onclick="resetOrdoGame()" class="green-btn text-white font-black px-6 py-3 rounded-xl mt-3">Дагы ойноо</button>
+          <button onclick="goToGamesMenu()" class="gold-btn text-amber-950 font-black px-6 py-3 rounded-xl mt-3 ml-2">Менюга кайтуу</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOGUZ KORGOL MINI-GAME ==================== -->
+    <section id="screen-togyz" class="hidden w-full max-w-6xl mx-auto pop-in">
+      <div class="kyrgyz-card rounded-3xl p-4 sm:p-7">
+        <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
+          <button onclick="goToGamesMenu()" class="gold-btn text-amber-950 font-black px-4 py-2 rounded-xl">← Оюндар</button>
+          <div class="text-sm font-black text-amber-900">Акыл менен улуттук оюндар 🇰🇬</div>
+        </div>
+        <div class="text-center mb-5">
+          <div class="text-5xl mb-2">⚫</div>
+          <h2 class="text-3xl sm:text-4xl font-black text-red-900">Тогуз коргоол</h2>
+          <p class="text-sm sm:text-base font-bold text-amber-800 mt-2">Акыл компьютерге каршы. Ар бир тарапта 9 үй жана башында 9 коргоолдон болот.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 bg-amber-950 rounded-3xl p-3 sm:p-5 border-4 border-amber-700">
+            <div class="flex justify-between gap-2 text-amber-100 text-xs sm:text-sm font-extrabold mb-3"><span>🟡 Компьютер</span><span id="togyz-turn-label">Акылдын кезеги</span></div>
+            <div class="bg-amber-100 rounded-2xl p-3 sm:p-4">
+              <div class="text-center text-xs font-black text-amber-800 mb-2">КОМПЬЮТЕРДИН ҮЙЛӨРҮ</div>
+              <div id="togyz-top-row" class="grid grid-cols-9 gap-1 sm:gap-2"></div>
+              <div class="flex justify-between items-center gap-2 my-3">
+                <div class="rounded-xl bg-amber-200 px-3 py-2 text-center flex-1"><div class="text-[10px] sm:text-xs font-black text-amber-800">Компьютердин коргоолу</div><div id="togyz-computer-score" class="text-2xl font-black text-red-900">0</div><div id="togyz-computer-tuz" class="text-[10px] font-bold text-amber-900">Туз жок</div></div>
+                <div class="text-2xl">⚔️</div>
+                <div class="rounded-xl bg-amber-200 px-3 py-2 text-center flex-1"><div class="text-[10px] sm:text-xs font-black text-amber-800">Акылдын коргоолу</div><div id="togyz-akyl-score" class="text-2xl font-black text-red-900">0</div><div id="togyz-akyl-tuz" class="text-[10px] font-bold text-amber-900">Туз жок</div></div>
+              </div>
+              <div class="text-center text-xs font-black text-amber-800 mb-2">АКЫЛДЫН ҮЙЛӨРҮ — ЖҮРҮШ ҮЧҮН БАСЫҢЫЗ</div>
+              <div id="togyz-bottom-row" class="grid grid-cols-9 gap-1 sm:gap-2"></div>
+            </div>
+            <p class="text-amber-100 text-xs font-bold text-center mt-3">Үйдү басып, андагы коргоолдорду кийинки үйлөргө таратыңыз.</p>
+          </div>
+          <div class="flex flex-col gap-3">
+            <div class="bg-white/90 border-2 border-amber-400 rounded-2xl p-4">
+              <div class="text-xs font-extrabold text-amber-800">ОЮНДУН АБАЛЫ</div>
+              <div id="togyz-message" class="mt-2 text-sm font-bold text-amber-950" aria-live="polite">Акылдын кезеги.</div>
+              <div class="grid grid-cols-2 gap-2 mt-3 text-center"><div class="bg-amber-100 rounded-xl p-2"><div class="text-xs font-bold text-amber-800">Акыл</div><div id="togyz-akyl-total" class="text-xl font-black text-red-900">81</div></div><div class="bg-amber-100 rounded-xl p-2"><div class="text-xs font-bold text-amber-800">Компьютер</div><div id="togyz-computer-total" class="text-xl font-black text-red-900">81</div></div></div>
+            </div>
+            <button onclick="resetTogyzGame()" class="gold-btn text-amber-950 font-black px-5 py-3 rounded-2xl">↻ Кайра баштоо</button>
+            <button onclick="goToGamesMenu()" class="crimson-btn text-white font-black px-5 py-3 rounded-2xl">Менюга кайтуу</button>
+          </div>
+        </div>
+        <div id="togyz-result" class="hidden mt-4 rounded-2xl border-2 border-green-500 bg-green-50 p-4 text-center"><div id="togyz-result-title" class="text-2xl font-black text-green-900"></div><p id="togyz-result-text" class="font-bold text-green-800 mt-1"></p><button onclick="resetTogyzGame()" class="green-btn text-white font-black px-6 py-3 rounded-xl mt-3">Дагы ойноо</button><button onclick="goToGamesMenu()" class="gold-btn text-amber-950 font-black px-6 py-3 rounded-xl mt-3 ml-2">Менюга кайтуу</button></div>
+      </div>
+    </section>
+
+
+
+    <!-- ==================== KOK BORU MINI-GAME ==================== -->
+    <section id="screen-kokboru" class="hidden w-full max-w-6xl mx-auto pop-in">
+      <div class="kyrgyz-card rounded-3xl p-3 sm:p-6">
+        <div class="flex items-center justify-between gap-3 flex-wrap mb-3">
+          <button onclick="goToGamesMenu()" class="gold-btn text-amber-950 font-black px-4 py-2 rounded-xl">← Оюндар</button>
+          <div class="text-sm font-black text-amber-900">Акыл менен улуттук оюндар 🇰🇬</div>
+          <button onclick="resetKokBoruGame()" class="gold-btn text-amber-950 font-black px-4 py-2 rounded-xl">↻ Кайра баштоо</button>
+        </div>
+        <div class="text-center mb-3">
+          <div class="text-4xl mb-1">🐎</div>
+          <h2 class="text-3xl sm:text-4xl font-black text-red-900">Көк бөрү</h2>
+          <p class="text-sm font-bold text-amber-800 mt-1">Акыл компьютерге каршы. Кок боруну тайказанга жеткириңиз!</p>
+        </div>
+        <div class="grid grid-cols-3 gap-2 mb-3 text-center">
+          <div class="bg-amber-950 text-amber-100 rounded-2xl p-2"><div class="text-[10px] sm:text-xs font-black">АКЫЛ</div><div id="kb-player-score" class="text-2xl sm:text-3xl font-black text-yellow-300">0</div></div>
+          <div class="bg-amber-100 border-2 border-amber-500 rounded-2xl p-2"><div class="text-[10px] sm:text-xs font-black text-amber-900">УБАКЫТ</div><div id="kb-timer" class="text-2xl sm:text-3xl font-black text-red-900">03:00</div></div>
+          <div class="bg-slate-900 text-white rounded-2xl p-2"><div class="text-[10px] sm:text-xs font-black">КОМПЬЮТЕР</div><div id="kb-computer-score" class="text-2xl sm:text-3xl font-black text-yellow-300">0</div></div>
+        </div>
+        <div class="kb-team-legend" aria-label="Түстөрдүн түшүндүрмөсү">
+          <span class="kb-team-legend__item kb-team-legend__item--player"><span class="kb-team-legend__dot"></span> СЕНИН КОМАНДА</span>
+          <span class="kb-team-legend__item kb-team-legend__item--opponent"><span class="kb-team-legend__dot"></span> КАРШЫЛАС</span>
+        </div>
+        <div class="kb-game-stage bg-amber-950 rounded-2xl p-2 sm:p-3 border-4 border-amber-800">
+          <div class="kb-field-wrap">
+            <canvas id="kokboru-canvas" width="720" height="900" aria-label="Көк бөрү оюн талаасы. Акылды клавиатура же экрандагы баскычтар менен башкарыңыз."></canvas>
+          </div>
+          <aside class="kb-side-controls" aria-label="Чыдамкайлык жана камчы">
+            <div class="kb-stamina-panel">
+              <span class="kb-stamina-title">💪 ЧЫДАМКАЙЛЫК</span>
+              <span id="kb-stamina-value" class="kb-stamina-number">100%</span>
+              <div class="kb-stamina-track"><div id="kb-stamina-fill" class="kb-stamina-fill" style="height:100%"></div></div>
+            </div>
+            <button id="kb-boost-button" onclick="activateKokBoruBoost()" class="crimson-btn kb-boost text-white shadow-lg">⚡ КАМЧЫ</button>
+          </aside>
+        </div>
+        <p id="kb-status" class="text-xs sm:text-sm font-bold text-amber-900 mt-2 text-center" aria-live="polite">Кок бору талаанын ортосунда. Баштаңыз!</p>
+        <p class="text-[11px] font-bold text-amber-800 text-center mt-1">Камчы бир басууда 3 секунддук ылдамдык берет. Чыдамкайлык акырындап калыбына келет.</p>
+        <div id="kokboru-touch-controls" class="mt-3 flex items-center justify-between gap-3 md:hidden">
+          <div class="grid grid-cols-3 grid-rows-2 gap-2">
+            <span></span><button class="kb-control" data-kb-dir="up" aria-label="Жогору">▲</button><span></span>
+            <button class="kb-control" data-kb-dir="left" aria-label="Солго">◀</button><button class="kb-control" data-kb-dir="down" aria-label="Төмөн">▼</button><button class="kb-control" data-kb-dir="right" aria-label="Оңго">▶</button>
+          </div>
+          <div class="text-xs font-bold text-amber-900 text-right">Башкаруу<br>WASD / жебелер<br>Камчы: Space</div>
+        </div>
+        <div class="hidden md:block text-center text-xs font-bold text-amber-900 mt-3">Башкаруу: WASD же жебелер · Камчы: Space</div>
+        <div id="kb-result" class="hidden mt-4 rounded-2xl border-2 border-green-500 bg-green-50 p-4 text-center">
+          <div id="kb-result-title" class="text-2xl font-black text-green-900">Оюн бүттү!</div>
+          <p id="kb-result-text" class="font-bold text-green-800 mt-1"></p>
+          <button onclick="resetKokBoruGame()" class="green-btn text-white font-black px-6 py-3 rounded-xl mt-3">Дагы ойноо</button>
+          <button onclick="goToGamesMenu()" class="gold-btn text-amber-950 font-black px-6 py-3 rounded-xl mt-3 ml-2">Менюга кайтуу</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KYRGYZ KUROSH MINI-GAME ==================== -->
+    <section id="screen-kurosh" class="hidden w-full max-w-6xl mx-auto pop-in">
+      <div class="kyrgyz-card rounded-3xl p-3 sm:p-6">
+        <div class="flex items-center justify-between gap-3 flex-wrap mb-3">
+          <button onclick="goToGamesMenu()" class="gold-btn text-amber-950 font-black px-4 py-2 rounded-xl">← Оюндар</button>
+          <div class="text-sm font-black text-amber-900">Акыл менен улуттук оюндар 🇰🇬</div>
+          <button onclick="resetKuroshGame()" class="gold-btn text-amber-950 font-black px-4 py-2 rounded-xl">↻ Кайра баштоо</button>
+        </div>
+        <div class="text-center mb-3">
+          <div class="text-4xl mb-1">🤼</div>
+          <h2 class="text-3xl sm:text-4xl font-black text-red-900">Кыргыз күрөш</h2>
+          <p class="text-sm font-bold text-amber-800 mt-1">Акыл компьютерге каршы. Жакындап, туура учурда ыкма жасап атаандашты жык!</p>
+        </div>
+        <div class="grid grid-cols-3 gap-2 mb-3 text-center">
+          <div class="bg-amber-950 text-amber-100 rounded-2xl p-2"><div class="text-[10px] sm:text-xs font-black">АКЫЛ</div><div id="ku-player-score" class="text-2xl sm:text-3xl font-black text-yellow-300">0</div></div>
+          <div class="bg-amber-100 border-2 border-amber-500 rounded-2xl p-2"><div class="text-[10px] sm:text-xs font-black text-amber-900">УБАКЫТ</div><div id="ku-timer" class="text-2xl sm:text-3xl font-black text-red-900">05:00</div></div>
+          <div class="bg-slate-900 text-white rounded-2xl p-2"><div class="text-[10px] sm:text-xs font-black">КОМПЬЮТЕР</div><div id="ku-computer-score" class="text-2xl sm:text-3xl font-black text-yellow-300">0</div></div>
+        </div>
+        <div class="kb-game-stage bg-amber-950 rounded-2xl p-2 sm:p-3 border-4 border-amber-800">
+          <div class="kb-field-wrap"><canvas id="kurosh-canvas" width="720" height="720" aria-label="Кыргыз күрөш аренасы. Акылды клавиатура же экрандагы баскычтар менен башкарыңыз."></canvas></div>
+          <aside class="kb-side-controls" aria-label="Кыргыз күрөш башкаруусу">
+            <div class="kb-stamina-panel text-center"><span class="kb-stamina-title">🤼 КАРМОО</span><span class="text-xs font-black text-amber-100 block mt-2">Эки кол менен курдан кармоо</span><span id="ku-grip-state" class="text-sm font-black text-yellow-300 block mt-2">КАРМАЛДЫ</span><span id="ku-warning-state" class="text-xs font-bold text-white block mt-3">Эскертүү: 0 / 3</span></div>
+          </aside>
+        </div>
+        <p id="ku-status" class="text-xs sm:text-sm font-bold text-amber-900 mt-2 text-center" aria-live="polite">Акыл менен атаандаш борбордо. Баштаңыз!</p>
+        <p class="text-[11px] font-bold text-amber-800 text-center mt-1">WASD / жебелер — кыймыл. Space — бир колду бошотуу, андан кийин кайра басып ыкма жасоо. 10 секунд ичинде ыкманы аткарыңыз.</p>
+        <div id="ku-touch-controls" class="mt-3 flex items-center justify-between gap-3">
+          <div class="grid grid-cols-3 grid-rows-2 gap-2 md:hidden">
+            <span></span><button class="kb-control" data-ku-dir="up" aria-label="Жогору">▲</button><span></span>
+            <button class="kb-control" data-ku-dir="left" aria-label="Солго">◀</button><button class="kb-control" data-ku-dir="down" aria-label="Төмөн">▼</button><button class="kb-control" data-ku-dir="right" aria-label="Оңго">▶</button>
+          </div>
+          <button id="ku-move-button" onclick="tryKuroshMove()" class="crimson-btn kb-boost text-white shadow-lg shrink-0">ЫКМА</button>
+        </div>
+        <div class="hidden md:block text-center text-xs font-bold text-amber-900 mt-3">Башкаруу: WASD же жебелер · Бир колду бошотуу / ыкма: Space</div>
+        <div id="ku-result" class="hidden mt-4 rounded-2xl border-2 border-green-500 bg-green-50 p-4 text-center"><div id="ku-result-title" class="text-2xl font-black text-green-900">Оюн бүттү!</div><p id="ku-result-text" class="font-bold text-green-800 mt-1"></p><button onclick="resetKuroshGame()" class="green-btn text-white font-black px-6 py-3 rounded-xl mt-3">Дагы ойноо</button><button onclick="goToGamesMenu()" class="gold-btn text-amber-950 font-black px-6 py-3 rounded-xl mt-3 ml-2">Менюга кайтуу</button></div>
       </div>
     </section>
 
@@ -1444,26 +1949,1039 @@
     }
 
     /* ==================== NAVIGATION ==================== */
+
     function enterYurt() {
-      playSuccessChord();
-      document.getElementById('screen-start').classList.add('hidden');
-      document.getElementById('top-hud').classList.remove('hidden');
-      goToHub();
+      // Сначала переключаем экраны.
+      // Звук и обновление персонажа не должны блокировать переход.
+      const startScreen = document.getElementById('screen-start');
+      const hubScreen = document.getElementById('screen-hub');
+      const cookScreen = document.getElementById('screen-cook');
+      const gamesScreen = document.getElementById('screen-games');
+      const hud = document.getElementById('top-hud');
+    
+      if (startScreen) startScreen.classList.add('hidden');
+      if (hubScreen) hubScreen.classList.add('hidden');
+      if (cookScreen) cookScreen.classList.add('hidden');
+      if (gamesScreen) gamesScreen.classList.add('hidden');
+      document.getElementById('screen-ordo')?.classList.add('hidden');
+      document.getElementById('screen-togyz')?.classList.add('hidden');
+      stopKokBoruGame();
+      document.getElementById('screen-kokboru')?.classList.add('hidden');
+      if (hud) hud.classList.remove('hidden');
+    
+      // Обновление персонажа — вспомогательное действие.
+      try {
+        updateCharacterUI();
+      } catch (error) {
+        console.error('updateCharacterUI:', error);
+      }
+    
+      // Открываем экран выбранного персонажа.
+      if (state.character === 'aiym') {
+        if (hubScreen) hubScreen.classList.remove('hidden');
+    
+        try {
+          setCategory(state.currentCategory || 'dishes');
+        } catch (error) {
+          console.error('setCategory:', error);
+        }
+      } else {
+        if (gamesScreen) gamesScreen.classList.remove('hidden');
+      }
+    
+      // Звук не должен мешать навигации.
+      try {
+        playSuccessChord();
+      } catch (error) {
+        console.error('Audio:', error);
+      }
     }
-
+    
     function goToStart() {
-      playKomuzPluck(330, 0.2);
-      document.getElementById('top-hud').classList.add('hidden');
-      document.getElementById('screen-hub').classList.add('hidden');
-      document.getElementById('screen-cook').classList.add('hidden');
-      document.getElementById('screen-start').classList.remove('hidden');
+      document.getElementById('top-hud')?.classList.add('hidden');
+      document.getElementById('screen-hub')?.classList.add('hidden');
+      document.getElementById('screen-cook')?.classList.add('hidden');
+      document.getElementById('screen-games')?.classList.add('hidden');
+      document.getElementById('screen-ordo')?.classList.add('hidden');
+      document.getElementById('screen-togyz')?.classList.add('hidden');
+      stopKokBoruGame();
+      document.getElementById('screen-kokboru')?.classList.add('hidden');
+      document.getElementById('screen-start')?.classList.remove('hidden');
+    
+      try {
+        playKomuzPluck(330, 0.2);
+      } catch (error) {
+        console.error('Audio:', error);
+      }
+    }
+    
+    function goToCurrentMode() {
+      if (state.character === 'aiym') {
+        goToHub();
+      } else {
+        goToGamesMenu();
+      }
+    }
+    
+    function goToGamesMenu() {
+      document.getElementById('game-rules-overlay')?.classList.add('hidden'); pendingRulesGame = null;
+      document.getElementById('screen-start')?.classList.add('hidden');
+      document.getElementById('screen-hub')?.classList.add('hidden');
+      document.getElementById('screen-cook')?.classList.add('hidden');
+      document.getElementById('screen-ordo')?.classList.add('hidden');
+      document.getElementById('screen-togyz')?.classList.add('hidden');
+      stopKokBoruGame();
+      stopKuroshGame();
+      document.getElementById('screen-kokboru')?.classList.add('hidden');
+      document.getElementById('screen-kurosh')?.classList.add('hidden');
+      document.getElementById('screen-games')?.classList.remove('hidden');
+    
+      try {
+        playKomuzPluck(392, 0.2);
+      } catch (error) {
+        console.error('Audio:', error);
+      }
+    }
+    
+    function goToHub() {
+      document.getElementById('screen-start')?.classList.add('hidden');
+      document.getElementById('screen-games')?.classList.add('hidden');
+      document.getElementById('screen-cook')?.classList.add('hidden');
+      document.getElementById('screen-ordo')?.classList.add('hidden');
+      document.getElementById('screen-togyz')?.classList.add('hidden');
+      stopKokBoruGame();
+      document.getElementById('screen-kokboru')?.classList.add('hidden');
+      document.getElementById('screen-hub')?.classList.remove('hidden');
+    
+      try {
+        setCategory(state.currentCategory || 'dishes');
+      } catch (error) {
+        console.error('setCategory:', error);
+      }
+    
+      try {
+        playKomuzPluck(392, 0.2);
+      } catch (error) {
+        console.error('Audio:', error);
+      }
+    }
+    /* ==================== TOGUZ KORGOL: AKYL VS COMPUTER ==================== */
+    const TOGYZ_TOTAL = 162;
+    let togyzPits = Array(18).fill(9);
+    let togyzScores = { akyl: 0, computer: 0 };
+    let togyzTuz = { akyl: null, computer: null };
+    let togyzComputerCapturedPits = new Set();
+    let togyzTurn = 'akyl';
+    let togyzHasMoved = false;
+    let togyzFinished = false;
+    let togyzAiTimer = null;
+
+    function startTogyzGame() {
+      prepareGameScreen('screen-togyz');
+      resetTogyzGame();
+      showGameRules('togyz');
     }
 
-    function goToHub() {
-      playKomuzPluck(392, 0.2);
-      document.getElementById('screen-cook').classList.add('hidden');
-      document.getElementById('screen-hub').classList.remove('hidden');
-      setCategory(state.currentCategory);
+    function resetTogyzGame() {
+      if (togyzAiTimer) clearTimeout(togyzAiTimer);
+      togyzPits = Array(18).fill(9);
+      togyzScores = { akyl: 0, computer: 0 };
+      togyzTuz = { akyl: null, computer: null };
+      togyzComputerCapturedPits = new Set();
+      togyzTurn = 'akyl';
+      togyzHasMoved = false;
+      togyzFinished = false;
+      document.getElementById('togyz-result')?.classList.add('hidden');
+      document.getElementById('togyz-message').textContent = 'Акылдын кезеги. Төмөнкү катардан үй тандаңыз.';
+      renderTogyzBoard();
+    }
+
+    function getTogyzSidePitIndices(side) {
+      return side === 'akyl' ? [0,1,2,3,4,5,6,7,8] : [9,10,11,12,13,14,15,16,17];
+    }
+
+    function isTogyzPitPlayable(index, side) {
+      return getTogyzSidePitIndices(side).includes(index) && togyzPits[index] > 0 && togyzTuz[side] !== index;
+    }
+
+    function renderTogyzBoard() {
+      const top = document.getElementById('togyz-top-row');
+      const bottom = document.getElementById('togyz-bottom-row');
+      if (!top || !bottom) return;
+      top.innerHTML = '';
+      bottom.innerHTML = '';
+      // Opponent row is visually reversed, so both players face the board.
+      for (const index of [17,16,15,14,13,12,11,10,9]) {
+        top.appendChild(makeTogyzPit(index, 'computer'));
+      }
+      for (const index of [0,1,2,3,4,5,6,7,8]) {
+        bottom.appendChild(makeTogyzPit(index, 'akyl'));
+      }
+      document.getElementById('togyz-akyl-score').textContent = togyzScores.akyl;
+      document.getElementById('togyz-computer-score').textContent = togyzScores.computer;
+      document.getElementById('togyz-akyl-total').textContent = togyzScores.akyl + togyzPits.slice(0,9).reduce((a,b)=>a+b,0);
+      document.getElementById('togyz-computer-total').textContent = togyzScores.computer + togyzPits.slice(9).reduce((a,b)=>a+b,0);
+      document.getElementById('togyz-akyl-tuz').textContent = togyzTuz.akyl === null ? 'Туз жок' : `Туз: ${togyzTuz.akyl - 8}-үй`;
+      document.getElementById('togyz-computer-tuz').textContent = togyzTuz.computer === null ? 'Туз жок' : `Туз: ${17 - togyzTuz.computer}-үй`;
+      document.getElementById('togyz-turn-label').textContent = togyzFinished ? 'Оюн бүттү' : (togyzTurn === 'akyl' ? 'Акылдын кезеги' : 'Компьютердин кезеги');
+    }
+
+    function makeTogyzPit(index, side) {
+      const wrapper = document.createElement('div');
+      wrapper.className = `min-w-0 flex flex-col items-center ${side === 'computer' ? 'justify-end' : 'justify-start'}`;
+      const number = document.createElement('span');
+      number.className = 'text-[9px] sm:text-xs font-black text-amber-800 leading-none h-4 flex items-center justify-center';
+      number.textContent = index % 9 + 1;
+      const button = document.createElement('button');
+      const isTuz = togyzTuz.akyl === index || togyzTuz.computer === index;
+      const playable = !togyzFinished && togyzTurn === side && isTogyzPitPlayable(index, side);
+      button.type = 'button';
+      // Захваченная компьютером үй Акыла выделяется красной обводкой; остальные дома Акыла — белой.
+      const computerCapturedAkylPit = side === 'akyl' && togyzTuz.computer === index;
+      const pitBorderClasses = side === 'akyl'
+        ? `border-2 sm:border-4 ${computerCapturedAkylPit ? 'border-red-600' : 'border-white'}`
+        : `border-2 sm:border-4 ${playable ? 'border-red-600' : 'border-black'}`;
+      const pitRing = side !== 'akyl' && isTuz ? 'ring-2 ring-green-500' : '';
+      button.className = `w-full min-w-0 h-[72px] sm:h-[88px] rounded-xl ${pitBorderClasses} bg-amber-200 hover:bg-amber-300 flex flex-col items-center justify-center gap-1 py-1 shadow-inner transition ${playable ? 'cursor-pointer' : ''} ${pitRing}`;
+      button.disabled = !playable;
+      button.setAttribute('aria-label', `${side === 'akyl' ? 'Акыл' : 'Компьютер'}, ${index % 9 + 1}-үй, ${togyzPits[index]} коргоол`);
+      const beadCount = togyzPits[index];
+      const beadSize = beadCount > 36 ? 2 : beadCount > 16 ? 3 : 4;
+      const beads = Array.from({ length: beadCount }, () => `<span class="block min-w-0 rounded-full bg-stone-900 shadow-[inset_0_1px_1px_rgba(255,255,255,0.45)]" style="width:100%;max-width:${beadSize}px;height:${beadSize}px"></span>`).join('');
+      const captureIcon = togyzTuz.akyl === index ? '🏆' : (togyzTuz.computer === index ? '💀' : '');
+      button.innerHTML = `<span class="grid grid-cols-2 grid-flow-row items-center justify-items-center content-center gap-x-1 gap-y-px w-full max-w-[52px] px-1 overflow-hidden" aria-hidden="true">${beads}</span>${captureIcon ? `<span class="text-sm sm:text-base leading-none">${captureIcon}</span>` : ''}`;
+      if (playable) button.addEventListener('click', () => makeTogyzMove(index, side));
+      if (side === 'computer') {
+        wrapper.appendChild(number);
+        wrapper.appendChild(button);
+      } else {
+        wrapper.appendChild(button);
+        wrapper.appendChild(number);
+      }
+      return wrapper;
+    }
+
+    function makeTogyzMove(startIndex, side) {
+      if (togyzFinished || togyzTurn !== side || !isTogyzPitPlayable(startIndex, side)) return;
+      togyzHasMoved = true;
+      let stones = togyzPits[startIndex];
+      togyzPits[startIndex] = 0;
+      let current = startIndex;
+      if (stones > 1) {
+        togyzPits[startIndex] = 1;
+        stones -= 1;
+      }
+      while (stones > 0) {
+        current = (current + 1) % 18;
+        if (togyzTuz.akyl === current) togyzScores.akyl++;
+        else if (togyzTuz.computer === current) togyzScores.computer++;
+        else togyzPits[current]++;
+        stones--;
+      }
+
+      const opponent = side === 'akyl' ? 'computer' : 'akyl';
+      const opponentIndices = getTogyzSidePitIndices(opponent);
+      const ownIndices = getTogyzSidePitIndices(side);
+      let message = `${side === 'akyl' ? 'Акыл' : 'Компьютер'} жүрүш жасады.`;
+      if (opponentIndices.includes(current) && togyzTuz[side] !== current) {
+        if (togyzPits[current] > 0 && togyzPits[current] % 2 === 0) {
+          togyzScores[side] += togyzPits[current];
+          togyzPits[current] = 0;
+          if (side === 'computer' && opponent === 'akyl') togyzComputerCapturedPits.add(current);
+          message += ' Жуп сан чыкты — коргоолдор алынды!';
+        } else if (togyzPits[current] === 3 && togyzTuz[side] === null) {
+          const forbiddenPit = side === 'akyl' ? 9 : 8;
+          const mirroredTuz = togyzTuz[opponent] === null ? null : 17 - togyzTuz[opponent];
+          if (current !== forbiddenPit && current !== mirroredTuz) {
+            togyzTuz[side] = current;
+            togyzScores[side] += 3;
+            togyzPits[current] = 0;
+            message += ' Туз алынды!';
+          }
+        }
+      }
+      document.getElementById('togyz-message').textContent = message;
+      if (togyzScores[side] >= 82) {
+        togyzFinished = true;
+        renderTogyzBoard();
+        document.getElementById('togyz-result-title').textContent = side === 'akyl' ? 'Акыл жеңди!' : 'Компьютер жеңди!';
+        document.getElementById('togyz-result-text').textContent = `82 коргоол топтолду. Акыл: ${togyzScores.akyl}. Компьютер: ${togyzScores.computer}.`;
+        document.getElementById('togyz-result').classList.remove('hidden');
+        document.getElementById('togyz-message').textContent = 'Оюн аяктады.';
+        return;
+      }
+      if (checkTogyzEnd()) return;
+      togyzTurn = opponent;
+      renderTogyzBoard();
+      if (togyzTurn === 'computer') {
+        document.getElementById('togyz-message').textContent = 'Компьютер жүрүшүн ойлонуп жатат…';
+        togyzAiTimer = setTimeout(makeTogyzAiMove, 650);
+      } else {
+        document.getElementById('togyz-message').textContent = message + ' Эми Акылдын кезеги.';
+      }
+    }
+
+    function simulateTogyzMove(startIndex, side) {
+      const pits = [...togyzPits];
+      const scores = { ...togyzScores };
+      const tuz = { ...togyzTuz };
+      let stones = pits[startIndex];
+      pits[startIndex] = 0;
+      let current = startIndex;
+      if (stones > 1) {
+        pits[startIndex] = 1;
+        stones--;
+      }
+      while (stones > 0) {
+        current = (current + 1) % 18;
+        if (tuz.akyl === current) scores.akyl++;
+        else if (tuz.computer === current) scores.computer++;
+        else pits[current]++;
+        stones--;
+      }
+
+      const opponent = side === 'akyl' ? 'computer' : 'akyl';
+      let captured = 0;
+      let madeTuz = false;
+      if (getTogyzSidePitIndices(opponent).includes(current) && tuz[side] !== current) {
+        if (pits[current] > 0 && pits[current] % 2 === 0) {
+          captured = pits[current];
+          scores[side] += captured;
+          pits[current] = 0;
+        } else if (pits[current] === 3 && tuz[side] === null) {
+          const forbiddenPit = side === 'akyl' ? 9 : 8;
+          const mirroredTuz = tuz[opponent] === null ? null : 17 - tuz[opponent];
+          if (current !== forbiddenPit && current !== mirroredTuz) {
+            tuz[side] = current;
+            scores[side] += 3;
+            pits[current] = 0;
+            madeTuz = true;
+          }
+        }
+      }
+      return { pits, scores, tuz, current, captured, madeTuz };
+    }
+
+    function makeTogyzAiMove() {
+      if (togyzFinished || togyzTurn !== 'computer') return;
+      const moves = getTogyzSidePitIndices('computer').filter(index => isTogyzPitPlayable(index, 'computer'));
+      if (!moves.length) { checkTogyzEnd(); return; }
+
+      let best = moves[0];
+      let bestValue = -Infinity;
+      for (const index of moves) {
+        const result = simulateTogyzMove(index, 'computer');
+        const capturedNow = result.scores.computer - togyzScores.computer;
+        const tuzBonus = result.madeTuz ? 5 : 0;
+        // Prefer actual captures and tuz creation, while slightly favoring moves
+        // that leave the opponent fewer immediate capture opportunities.
+        let opponentThreat = 0;
+        for (const akylPit of getTogyzSidePitIndices('akyl')) {
+          if (result.pits[akylPit] === 0 || result.tuz.akyl === akylPit) continue;
+          const threat = simulateTogyzMove(akylPit, 'akyl');
+          opponentThreat = Math.max(opponentThreat, threat.scores.akyl - result.scores.akyl);
+        }
+        const value = capturedNow * 10 + tuzBonus - opponentThreat * 0.35
+          + (result.scores.computer - togyzScores.computer) * 0.1
+          + Math.random() * 0.01;
+        if (value > bestValue) { bestValue = value; best = index; }
+      }
+      makeTogyzMove(best, 'computer');
+    }
+
+    function checkTogyzEnd() {
+      const akylCanMove = getTogyzSidePitIndices('akyl').some(index => isTogyzPitPlayable(index, 'akyl'));
+      const computerCanMove = getTogyzSidePitIndices('computer').some(index => isTogyzPitPlayable(index, 'computer'));
+      if (akylCanMove && computerCanMove) return false;
+      // When one side has no legal move, the other side collects the remaining stones.
+      for (const index of getTogyzSidePitIndices('akyl')) {
+        if (togyzTuz.computer !== index) togyzScores.akyl += togyzPits[index];
+        togyzPits[index] = 0;
+      }
+      for (const index of getTogyzSidePitIndices('computer')) {
+        if (togyzTuz.akyl !== index) togyzScores.computer += togyzPits[index];
+        togyzPits[index] = 0;
+      }
+      togyzFinished = true;
+      renderTogyzBoard();
+      const winner = togyzScores.akyl > togyzScores.computer ? 'Акыл жеңди!' : togyzScores.computer > togyzScores.akyl ? 'Компьютер жеңди!' : 'Тең чыгуу!';
+      document.getElementById('togyz-result-title').textContent = winner;
+      document.getElementById('togyz-result-text').textContent = `Акыл: ${togyzScores.akyl} коргоол. Компьютер: ${togyzScores.computer} коргоол.`;
+      document.getElementById('togyz-result').classList.remove('hidden');
+      document.getElementById('togyz-message').textContent = 'Оюн аяктады.';
+      return true;
+    }
+
+    /* ==================== ORDO: AKYL VS COMPUTER ==================== */
+    const ORDO_PIECE_COUNT = 68;
+    const ORDO_TEAM_SIZE = 7;
+    const ORDO_STRIKES_PER_PLAYER = 3;
+    let ordoPieces = [];
+    let ordoKhanAlive = true;
+    let ordoAim = null;
+    let ordoThrowing = false;
+    let ordoThrowTimer = null;
+    let ordoAngle = 90;
+    let ordoPower = 76;
+    let ordoTurn = 'akyl';
+    let ordoPlayerIndex = 0;
+    let ordoPlayerStrikes = 0;
+    let ordoScores = { akyl: 0, computer: 0 };
+    let ordoFinished = false;
+    let ordoAiTimer = null;
+    let ordoTurnLog = '';
+
+    function startOrdoGame() {
+      prepareGameScreen('screen-ordo');
+      resetOrdoGame();
+      showGameRules('ordo');
+    }
+
+    let pendingRulesGame = null;
+    const GAME_RULES = {
+      ordo: { icon: '🪨', title: 'Ордо — оюн эрежелери', html: `<p>🎯 <b>Оюндун максаты:</b> тегеректеги чүкөлөрдү чыгарып, ханды атып, атаандаштан көп упай топтоо.</p><p>1. Оюн талаасынан чүкөнү тандаңыз.</p><p>2. Жебелерди жана күч жөндөгүчтү колдонуп, уруунун багытын жана күчүн белгилеңиз.</p><p>3. «Уруу» баскычын басыңыз. Ар бир жүрүштө уруунун саны чектелүү.</p><p>4. Упайларды байкап туруңуз. Компьютердин кезеги келгенде анын жүрүшүн күтүңүз.</p>` },
+      togyz: { icon: '⚫', title: 'Тогуз коргоол — оюн эрежелери', html: `<p>🎯 <b>Оюндун максаты:</b> оюн аяктаганда атаандашка караганда көбүрөөк коргоол топтоо. Ким 82 же андан көп коргоол топтосо, ошол жеңет.</p><p>1. Ар бир оюнчуда 9 үй бар. Оюн башталганда ар бир үйдө 9 коргоолдон, жалпы 81 коргоол болот.</p><p>2. Өз кезегиңизде өз тарабыңыздагы коргоолу бар үйдү тандаңыз. Андагы коргоолдор бирден кийинки үйлөргө саат жебесине каршы багытта таратылат.</p><p>3. Акыркы коргоол атаандаштын үйүнө түшүп, андагы коргоолдордун саны жуп болуп калса, ошол үйдөгү коргоолдор сизге өтөт.</p><p>4. Атаандаштын үйүнө акыркы коргоол түшүп, анда үч коргоол калса, «туз» алууга мүмкүнчүлүк түзүлөт. Бир оюнда ар бир оюнчу бир гана туз ала алат; 9-үйдөн туз алынбайт жана эки тарап бир эле номердеги үйдөн туз ала албайт.</p><p>5. Оюнчулардын биринин жүрүш жасоого мүмкүнчүлүгү калбаса, оюн аяктайт. Коргоолдорду санап, жеңүүчү аныкталат.</p>` },
+      kokboru: { icon: '🐎', title: 'Көк бөрү — оюн эрежелери', html: `<p>🏆 <b>Оюндун максаты:</b> көк бөрүнү тай казанга жеткирип, упай топтоо.</p><p>1. Атчанды экрандагы багыт баскычтары же клавиатурадагы жебелер менен башкарыңыз.</p><p>2. Көк бөрүнү таап, аны алып, тай казанга карай жөнөңүз.</p><p>3. Каршылаштардан качыңыз, мүмкүнчүлүк болсо көк бөрүнү тартып алыңыз.</p><p>4. Убакытты, эсепти жана күчүңүздү көзөмөлдөңүз. Көп упай топтогон оюнчу жеңет.</p>` },
+      kurosh: { icon: '🤼', title: 'Кыргыз күрөш — оюн эрежелери', html: `<p>🏆 <b>Оюндун максаты:</b> ийгиликтүү ыкмаларды жасап, атаандашка караганда көп упай топтоо.</p><p>1. Балбанды экрандагы багыт баскычтары же клавиатурадагы жебелер менен башкарыңыз.</p><p>2. Атаандашка жакындап, ыңгайлуу абалды тандаңыз.</p><p>3. Атаандаш жакын турганда ыкма жасоо баскычын басыңыз.</p><p>4. Убакытты, упайларды жана эскертүүлөрдү байкап туруңуз. Оюндун аягында упайы көп балбан жеңет.</p>` }
+    };
+    function prepareGameScreen(screenId) {
+      ['screen-start','screen-hub','screen-cook','screen-games','screen-ordo','screen-togyz','screen-kokboru','screen-kurosh'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+      stopKokBoruGame();
+      stopKuroshGame();
+      document.getElementById(screenId)?.classList.remove('hidden');
+      document.getElementById('top-hud')?.classList.remove('hidden');
+    }
+    function showGameRules(gameKey) {
+      pendingRulesGame = gameKey;
+      const rules = GAME_RULES[gameKey];
+      document.getElementById('game-rules-icon').textContent = rules.icon;
+      document.getElementById('game-rules-title').textContent = rules.title;
+      document.getElementById('game-rules-content').innerHTML = rules.html;
+      document.getElementById('game-rules-overlay').classList.remove('hidden');
+    }
+    function beginPreparedGame() {
+      const game = pendingRulesGame;
+      pendingRulesGame = null;
+      document.getElementById('game-rules-overlay').classList.add('hidden');
+      try { playKomuzPluck(587.33, 0.2); } catch (error) { console.error('Audio:', error); }
+      if (game === 'ordo') { if (ordoTurn === 'computer') scheduleOrdoAi(); else updateOrdoAim(); }
+      if (game === 'kokboru') { kbRunning = true; kbLastFrame = 0; kbAnimationId = requestAnimationFrame(kokBoruLoop); }
+      if (game === 'kurosh') { kuRunning = true; kuLast = 0; kuFrame = requestAnimationFrame(kuroshLoop); }
+    }
+    // Кнопка использует inline onclick, поскольку модальное окно расположено после основного script-блока.
+
+    function makeOrdoPieces() {
+      const pieces = [];
+      // Dense central group: concentric staggered rows, as in the traditional "top".
+      const rings = [
+        { r: 0, n: 1 }, { r: 13, n: 6 }, { r: 26, n: 12 },
+        { r: 39, n: 18 }, { r: 52, n: 31 }
+      ];
+      rings.forEach((ring, ringIndex) => {
+        for (let i = 0; i < ring.n && pieces.length < ORDO_PIECE_COUNT; i++) {
+          const a = (Math.PI * 2 * i / ring.n) + (ringIndex % 2 ? 0.18 : 0);
+          const jitter = ringIndex === 0 ? 0 : ((i % 3) - 1) * 1.6;
+          pieces.push({ id: pieces.length + 1, x: 180 + Math.cos(a) * (ring.r + jitter), y: 140 + Math.sin(a) * (ring.r + jitter), alive: true });
+        }
+      });
+      return pieces;
+    }
+
+    function resetOrdoGame() {
+      if (ordoAiTimer) clearTimeout(ordoAiTimer);
+      if (ordoThrowTimer) clearTimeout(ordoThrowTimer);
+      ordoThrowing = false;
+      ordoPieces = makeOrdoPieces();
+      ordoKhanAlive = true;
+      ordoAngle = 90;
+      ordoPower = 76;
+      const angleControl = document.getElementById('ordo-angle');
+      const powerControl = document.getElementById('ordo-power');
+      if (angleControl) angleControl.value = ordoAngle;
+      if (powerControl) powerControl.value = ordoPower;
+      ordoAim = null;
+      ordoTurn = Math.random() < 0.5 ? 'akyl' : 'computer';
+      ordoPlayerIndex = 0;
+      ordoPlayerStrikes = 0;
+      ordoScores = { akyl: 0, computer: 0 };
+      ordoFinished = false;
+      ordoTurnLog = ordoTurn === 'akyl' ? 'Жеребе Акылдын командасына түштү — биринчи жүрүш.' : 'Жеребе компьютердин командасына түштү — биринчи жүрүш.';
+      document.getElementById('ordo-result')?.classList.add('hidden');
+      document.getElementById('ordo-throw-btn').disabled = true;
+      document.getElementById('ordo-message').textContent = ordoTurnLog + ' Альчикти тандаңыз.';
+      renderOrdoField();
+      updateOrdoStatus();
+      if (ordoTurn === 'akyl') updateOrdoAim();
+    }
+
+    function updateOrdoAim() {
+      if (ordoFinished || ordoTurn !== 'akyl' || ordoThrowing) return;
+      ordoAngle = Number(document.getElementById('ordo-angle')?.value ?? 90);
+      ordoPower = Number(document.getElementById('ordo-power')?.value ?? 76);
+      document.getElementById('ordo-angle-value').textContent = `${ordoAngle}°`;
+      document.getElementById('ordo-power-value').textContent = `${ordoPower}%`;
+      const radians = ordoAngle * Math.PI / 180;
+      const distance = 35 + ordoPower * 1.25;
+      ordoAim = {
+        x: Math.max(0, Math.min(360, 180 + Math.cos(radians) * distance)),
+        y: Math.max(0, Math.min(300, 270 - Math.sin(radians) * distance))
+      };
+      document.getElementById('ordo-throw-btn').disabled = false;
+      document.getElementById('ordo-message').textContent = 'Бурч менен күч тандалды. Томпойду учурсаңыз болот.';
+      renderOrdoField();
+    }
+
+    function renderOrdoField() {
+      const svg = document.getElementById('ordo-field');
+      if (!svg) return;
+      const pieces = ordoPieces.filter(p => p.alive).map(p => `
+        <g><ellipse cx="${p.x}" cy="${p.y + 3}" rx="5.8" ry="3" fill="#78350f" opacity=".22"/>
+        <ellipse cx="${p.x}" cy="${p.y}" rx="5.5" ry="4.1" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/></g>`).join('');
+      const showKhan = ordoKhanAlive && ordoPieces.filter(p => p.alive).length <= 5;
+      const khan = showKhan ? `<g><circle cx="180" cy="140" r="9" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5"/><text x="180" y="143" text-anchor="middle" font-size="7" font-weight="900" fill="#fff">Х</text></g>` : '';
+      const aim = ordoAim && !ordoThrowing ? `<g pointer-events="none"><path d="M180 260 L${ordoAim.x} ${ordoAim.y}" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5 4" opacity=".85"/><circle cx="${ordoAim.x}" cy="${ordoAim.y}" r="10" fill="none" stroke="#dc2626" stroke-width="2.5"/><path d="M${ordoAim.x-14} ${ordoAim.y}h28 M${ordoAim.x} ${ordoAim.y-14}v28" stroke="#dc2626" stroke-width="2"/></g>` : '';
+      const thrower = `<g transform="translate(180 263)" pointer-events="none"><ellipse cx="0" cy="8" rx="13" ry="3" fill="#78350f" opacity=".22"/><path d="M-6 2 L-9 9 M6 2 L9 9" stroke="#78350f" stroke-width="3" stroke-linecap="round"/><path d="M0 -10 L0 2" stroke="#2563eb" stroke-width="8" stroke-linecap="round"/><circle cx="0" cy="-17" r="6" fill="#f2c49b" stroke="#78350f" stroke-width="1"/><path d="M-6 -20 Q0 -28 7 -20" fill="#1f2937"/><g class="${ordoThrowing ? 'ordo-arm-swing' : ''}" transform="translate(4 -8)"><path d="M0 0 L12 -7" stroke="#f2c49b" stroke-width="4" stroke-linecap="round"/><circle cx="13" cy="-7" r="2.5" fill="#f2c49b"/></g></g>`;
+      const projectile = ordoThrowing && ordoAim ? `<g><ellipse cx="0" cy="0" rx="5.5" ry="3.8" fill="#fef3c7" stroke="#78350f" stroke-width="1.8"><animateMotion dur="0.85s" fill="freeze" path="M180 255 Q${(180+ordoAim.x)/2} ${Math.min(ordoAim.y,255)-65-ordoPower*0.25} ${ordoAim.x} ${ordoAim.y}"/></ellipse><animateTransform attributeName="transform" type="rotate" from="0 180 255" to="720 180 255" dur="0.85s" fill="freeze"/></g>` : '';
+      svg.innerHTML = `
+        <rect width="360" height="300" rx="14" fill="#fef3c7"/>
+        <circle cx="180" cy="140" r="124" fill="#d6b477" stroke="#78350f" stroke-width="5"/>
+        <circle cx="180" cy="140" r="116" fill="#e7c78b" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <circle cx="180" cy="140" r="3" fill="#92400e" opacity=".35"/>
+        ${pieces}${khan}${aim}${thrower}${projectile}
+        <text x="180" y="15" text-anchor="middle" font-size="9" font-weight="900" fill="#78350f">ОРДО — ОЮН ТЕГЕРЕГИ</text>
+        <text x="180" y="289" text-anchor="middle" font-size="9" font-weight="800" fill="#78350f">${showKhan ? 'ХАНДЫ ЧЫГАРУУ' : 'БОРБОРДОГУ ТОПТУ БУЗУУ'}</text>`;
+    }
+
+    function updateOrdoStatus() {
+      const remaining = ordoPieces.filter(p => p.alive).length;
+      const teamName = ordoTurn === 'akyl' ? 'Акыл' : 'Компьютер';
+      document.getElementById('ordo-score').textContent = ordoScores.akyl;
+      document.getElementById('ordo-shots').textContent = remaining;
+      document.getElementById('ordo-phase-label').textContent = remaining > 5 ? `Топ: ${remaining} альчик` : (ordoKhanAlive ? `Хан: ${remaining} калды` : 'Оюн аяктады');
+      if (!ordoFinished) {
+        const who = ordoTurn === 'akyl' ? 'Акыл' : 'Компьютер';
+        document.getElementById('ordo-message').textContent = `${who}: ${ordoPlayerIndex + 1}-оюнчу · сокку ${ordoPlayerStrikes + 1}/${ORDO_STRIKES_PER_PLAYER}. ${ordoTurnLog}`;
+      }
+    }
+
+    function findOrdoTarget(x, y) {
+      const remaining = ordoPieces.filter(p => p.alive);
+      if (remaining.length <= 5 && ordoKhanAlive) {
+        const d = Math.hypot(180 - x, 140 - y);
+        if (d <= 14) return { type: 'khan', distance: d };
+      }
+      let nearest = null;
+      let distance = Infinity;
+      remaining.forEach(piece => {
+        const d = Math.hypot(piece.x - x, piece.y - y);
+        if (d < distance) { nearest = piece; distance = d; }
+      });
+      return nearest && distance <= 9 ? { type: 'piece', piece: nearest, distance } : null;
+    }
+
+    function throwOrdoTompoi() {
+      if (!ordoAim || ordoFinished || ordoTurn !== 'akyl' || ordoThrowing) return;
+      const lockedAim = { ...ordoAim };
+      const target = findOrdoTarget(lockedAim.x, lockedAim.y);
+      ordoThrowing = true;
+      document.getElementById('ordo-throw-btn').disabled = true;
+      document.getElementById('ordo-angle').disabled = true;
+      document.getElementById('ordo-power').disabled = true;
+      document.getElementById('ordo-message').textContent = 'Акыл томпойду ыргытты!';
+      renderOrdoField();
+      ordoThrowTimer = setTimeout(() => {
+        ordoThrowing = false;
+        document.getElementById('ordo-angle').disabled = false;
+        document.getElementById('ordo-power').disabled = false;
+        resolveOrdoStrike('akyl', target);
+      }, 900);
+    }
+
+    function resolveOrdoStrike(team, target) {
+      if (ordoFinished) return;
+      ordoPlayerStrikes++;
+      const isHit = !!target;
+      if (isHit && target.type === 'khan') {
+        ordoKhanAlive = false;
+        ordoScores[team] += 10;
+        addStars(team === 'akyl' ? 10 : 0);
+        ordoTurnLog = `${team === 'akyl' ? 'Акыл' : 'Компьютер'} Ханды чыгарды!`;
+        finishOrdoGame(team);
+        return;
+      }
+      if (isHit && target.type === 'piece') {
+        target.piece.alive = false;
+        ordoScores[team]++;
+        if (team === 'akyl') addStars(1);
+        ordoTurnLog = 'Альчик тегеректен чыкты — оюнчу улантат.';
+        try { playKomuzPluck(587.33, 0.16); } catch (error) {}
+      } else {
+        ordoTurnLog = 'Жыдыкей — сокку өтпөдү. Кийинки оюнчуга кезек.';
+        try { if (team === 'akyl') playErrorBuzz(); } catch (error) {}
+        endOrdoPlayer();
+      }
+      if (ordoPlayerStrikes >= ORDO_STRIKES_PER_PLAYER) endOrdoPlayer();
+      ordoAim = null;
+      document.getElementById('ordo-throw-btn').disabled = ordoFinished || ordoTurn !== 'akyl';
+      renderOrdoField();
+      updateOrdoStatus();
+      if (!ordoFinished && ordoTurn === 'akyl') updateOrdoAim();
+      if (!ordoFinished && ordoTurn === 'computer') scheduleOrdoAi();
+    }
+
+    function endOrdoPlayer() {
+      ordoPlayerIndex++;
+      ordoPlayerStrikes = 0;
+      if (ordoPlayerIndex >= ORDO_TEAM_SIZE) {
+        ordoPlayerIndex = 0;
+        ordoTurn = ordoTurn === 'akyl' ? 'computer' : 'akyl';
+        ordoTurnLog = ordoTurn === 'computer' ? 'Эми компьютердин командасы ойнойт.' : 'Эми Акылдын командасы ойнойт.';
+      }
+      if (ordoTurn === 'akyl') document.getElementById('ordo-throw-btn').disabled = false;
+      else document.getElementById('ordo-throw-btn').disabled = true;
+    }
+
+    function scheduleOrdoAi() {
+      if (ordoFinished || ordoTurn !== 'computer') return;
+      document.getElementById('ordo-throw-btn').disabled = true;
+      ordoAiTimer = setTimeout(() => {
+        if (ordoFinished || ordoTurn !== 'computer') return;
+        const remaining = ordoPieces.filter(p => p.alive);
+        let target = null;
+        // Computer aims for the densest available part of the group; hit chance is imperfect.
+        if (remaining.length <= 5 && ordoKhanAlive && Math.random() < 0.32) {
+          target = { type: 'khan' };
+        } else if (remaining.length && Math.random() < 0.68) {
+          const chosen = remaining[Math.floor(Math.random() * remaining.length)];
+          target = { type: 'piece', piece: chosen };
+        }
+        resolveOrdoStrike('computer', target);
+        if (!ordoFinished && ordoTurn === 'computer') scheduleOrdoAi();
+      }, 850);
+    }
+
+    function finishOrdoGame(winner) {
+      ordoFinished = true;
+      if (ordoAiTimer) clearTimeout(ordoAiTimer);
+      const won = winner === 'akyl';
+      document.getElementById('ordo-result').classList.remove('hidden');
+      document.getElementById('ordo-result-title').textContent = won ? '🏆 Акыл жеңди!' : 'Компьютер жеңди';
+      document.getElementById('ordo-result-text').textContent = `${won ? 'Акыл' : 'Компьютер'} Ханды чыгарды. Упайлар: Акыл — ${ordoScores.akyl}, компьютер — ${ordoScores.computer}.`;
+      document.getElementById('ordo-throw-btn').disabled = true;
+      document.getElementById('ordo-message').textContent = won ? 'Азамат! Акылдын командасы жеңишке жетти.' : 'Бул жолу компьютер жеңди. Кайра аракет кылып көрүңүз!';
+      updateOrdoStatus();
+    }
+
+    /* ==================== KOK BORU: AKYL VS COMPUTER ==================== */
+    const KB_WIDTH = 720;
+    const KB_HEIGHT = 900;
+    const KB_BASE_SPEED = 185;
+    const KB_PLAYER_RADIUS = 16;
+    const KB_BALL_RADIUS = 13;
+    let kbCanvas = null;
+    let kbCtx = null;
+    let kbRunning = false;
+    let kbAnimationId = null;
+    let kbLastFrame = 0;
+    let kbTimeLeft = 180;
+    let kbScores = { player: 0, computer: 0 };
+    let kbPlayer = { x: 450, y: 465 };
+    let kbComputer = { x: 450, y: 95 };
+    let kbPlayerTeam = [];
+    let kbComputerTeam = [];
+    let kbBall = { x: 450, y: 280 };
+    let kbOwner = null;
+    let kbCarrier = null;
+    let kbKeys = { up: false, down: false, left: false, right: false };
+    let kbStamina = 100;
+    let kbBoostTime = 0;
+    let kbStealCooldown = 0;
+    let kbStunnedRider = null;
+    let kbStunTime = 0;
+    let kbGoalPause = 0;
+    let kbLastTimestamp = 0;
+    let kbEnded = false;
+    let kbStatusText = 'Кок бору талаанын ортосунда. Баштаңыз!';
+    let kbTouchBound = false;
+
+    function startKokBoruGame() {
+      prepareGameScreen('screen-kokboru');
+      resetKokBoruGame();
+      bindKokBoruControls();
+      showGameRules('kokboru');
+    }
+
+    function stopKokBoruGame() {
+      kbRunning = false;
+      if (kbAnimationId) cancelAnimationFrame(kbAnimationId);
+      kbAnimationId = null;
+      kbKeys = { up: false, down: false, left: false, right: false };
+      document.querySelectorAll('[data-kb-dir]').forEach(button => button.classList.remove('is-pressed'));
+    }
+
+    function resetKokBoruGame() {
+      stopKokBoruGame();
+      kbCanvas = document.getElementById('kokboru-canvas');
+      if (!kbCanvas) return;
+      kbCtx = kbCanvas.getContext('2d');
+      kbTimeLeft = 180;
+      kbScores = { player: 0, computer: 0 };
+      // Все шесть всадников начинают у левой кромки, одной вертикальной колонной по центру арены.
+      kbPlayer = { x: 55, y: 262.5 };
+      kbPlayerTeam = [kbPlayer, { x: 55, y: 337.5 }, { x: 55, y: 412.5 }];
+      kbComputer = { x: 55, y: 487.5 };
+      kbComputerTeam = [kbComputer, { x: 55, y: 562.5 }, { x: 55, y: 637.5 }];
+      kbBall = { x: 360, y: 450 };
+      kbOwner = null;
+      kbCarrier = null;
+      kbStamina = 100;
+      kbBoostTime = 0;
+      kbStealCooldown = 0;
+      kbStunnedRider = null;
+      kbStunTime = 0;
+      kbGoalPause = 0;
+      kbEnded = false;
+      kbStatusText = 'Кок бору талаанын ортосунда. Баштаңыз!';
+      kbLastFrame = 0;
+      document.getElementById('kb-result')?.classList.add('hidden');
+      updateKokBoruHud();
+      drawKokBoru();
+      kbRunning = false; // запуск только после подтверждения правил
+    }
+
+    function bindKokBoruControls() {
+      if (kbTouchBound) return;
+      kbTouchBound = true;
+      document.querySelectorAll('[data-kb-dir]').forEach(button => {
+        const dir = button.dataset.kbDir;
+        const release = event => { event.preventDefault(); kbKeys[dir] = false; button.classList.remove('is-pressed'); };
+        button.addEventListener('pointerdown', event => {
+          event.preventDefault();
+          kbKeys[dir] = true;
+          button.classList.add('is-pressed');
+          try { button.setPointerCapture(event.pointerId); } catch (error) {}
+        });
+        button.addEventListener('pointerup', release);
+        button.addEventListener('pointercancel', release);
+        button.addEventListener('lostpointercapture', release);
+      });
+    }
+
+    document.addEventListener('keydown', event => {
+      const key = event.key.toLowerCase();
+      const active = document.getElementById('screen-kokboru') && !document.getElementById('screen-kokboru').classList.contains('hidden');
+      if (!active || kbEnded) return;
+      const map = { arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down', arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right' };
+      if (map[key]) { event.preventDefault(); kbKeys[map[key]] = true; }
+      if (key === ' ' && !event.repeat) { event.preventDefault(); activateKokBoruBoost(); }
+    });
+    document.addEventListener('keyup', event => {
+      const key = event.key.toLowerCase();
+      const map = { arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down', arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right' };
+      if (map[key]) kbKeys[map[key]] = false;
+    });
+    window.addEventListener('blur', () => { kbKeys = { up: false, down: false, left: false, right: false }; });
+
+    function activateKokBoruBoost() {
+      if (!kbRunning || kbEnded || kbBoostTime > 0 || kbStamina < 36) return;
+      kbBoostTime = 3;
+      kbStatusText = 'Камчы! Акыл үч секундга ылдамдайт!';
+      try { playKomuzPluck(740, 0.12); } catch (error) {}
+      updateKokBoruHud();
+    }
+
+    function kokBoruLoop(timestamp) {
+      if (!kbRunning) return;
+      const dt = Math.min((timestamp - (kbLastFrame || timestamp)) / 1000, 0.04);
+      kbLastFrame = timestamp;
+      updateKokBoru(dt);
+      drawKokBoru();
+      kbAnimationId = requestAnimationFrame(kokBoruLoop);
+    }
+
+    function moveKokBoruEntity(entity, targetX, targetY, speed, dt) {
+      if (entity === kbStunnedRider && kbStunTime > 0) return;
+      const dx = targetX - entity.x;
+      const dy = targetY - entity.y;
+      const distance = Math.hypot(dx, dy);
+      if (distance < 1) return;
+      const step = Math.min(distance, speed * dt);
+      entity.x += dx / distance * step;
+      entity.y += dy / distance * step;
+      entity.x = Math.max(35, Math.min(KB_WIDTH - 35, entity.x));
+      entity.y = Math.max(48, Math.min(KB_HEIGHT - 48, entity.y));
+    }
+
+    function updateKokBoru(dt) {
+      if (kbEnded) return;
+      kbTimeLeft = Math.max(0, kbTimeLeft - dt);
+      if (kbTimeLeft <= 0) { finishKokBoruGame(); return; }
+      if (kbGoalPause > 0) {
+        kbGoalPause -= dt;
+        if (kbGoalPause <= 0) resetKokBoruPositions();
+        updateKokBoruHud();
+        return;
+      }
+      kbStealCooldown = Math.max(0, kbStealCooldown - dt);
+      if (kbStunTime > 0) {
+        kbStunTime = Math.max(0, kbStunTime - dt);
+        if (kbStunTime === 0) kbStunnedRider = null;
+      }
+      const playerStunned = kbPlayer === kbStunnedRider && kbStunTime > 0;
+      const movingX = (kbKeys.right ? 1 : 0) - (kbKeys.left ? 1 : 0);
+      const movingY = (kbKeys.down ? 1 : 0) - (kbKeys.up ? 1 : 0);
+      const magnitude = Math.hypot(movingX, movingY) || 1;
+      const boosting = kbBoostTime > 0 && kbStamina > 0 && !playerStunned;
+      const playerSpeed = KB_BASE_SPEED * (boosting ? 1.75 : 1);
+      if ((movingX || movingY) && !playerStunned) {
+        kbPlayer.x += movingX / magnitude * playerSpeed * dt;
+        kbPlayer.y += movingY / magnitude * playerSpeed * dt;
+        kbPlayer.x = Math.max(35, Math.min(KB_WIDTH - 35, kbPlayer.x));
+        kbPlayer.y = Math.max(48, Math.min(KB_HEIGHT - 48, kbPlayer.y));
+      }
+      if (boosting) {
+        kbBoostTime = Math.max(0, kbBoostTime - dt);
+        kbStamina = Math.max(0, kbStamina - 12 * dt);
+      } else {
+        kbBoostTime = 0;
+        kbStamina = Math.min(100, kbStamina + 13 * dt);
+      }
+
+      // Каждый всадник принимает самостоятельное решение: атакует, поддерживает или защищается.
+      const playerTeam = kbPlayerTeam;
+      const computerTeam = kbComputerTeam;
+      const clampTarget = (x, y) => ({
+        x: Math.max(58, Math.min(KB_WIDTH - 58, x)),
+        y: Math.max(72, Math.min(KB_HEIGHT - 72, y))
+      });
+      const moveSupport = (team, side) => {
+        const attackDirection = side === 'player' ? -1 : 1;
+        const ownGoalY = side === 'player' ? 835 : 65;
+        const enemyGoalY = side === 'player' ? 65 : 835;
+        const available = team.filter(rider => rider !== kbStunnedRider);
+        if (!available.length) return;
+        const nearestToBall = available.reduce((best, rider) =>
+          Math.hypot(rider.x - (kbOwner ? kbCarrier.x : kbBall.x), rider.y - (kbOwner ? kbCarrier.y : kbBall.y)) <
+          Math.hypot(best.x - (kbOwner ? kbCarrier.x : kbBall.x), best.y - (kbOwner ? kbCarrier.y : kbBall.y)) ? rider : best
+        );
+
+        team.slice(1).forEach((rider, i) => {
+          if (rider === kbStunnedRider) return;
+          // Носитель улака управляется отдельной атакующей логикой ниже —
+          // формация не должна перетягивать его назад или в сторону.
+          if (kbOwner === side && rider === kbCarrier) return;
+          let target;
+          if (!kbOwner) {
+            // Ближайший свободный партнёр реально атакует улак; второй открывается на фланге.
+            if (rider === nearestToBall) {
+              target = { x: kbBall.x, y: kbBall.y };
+            } else {
+              const lane = i === 0 ? -125 : 125;
+              target = { x: kbBall.x + lane, y: kbBall.y - attackDirection * 55 };
+            }
+          } else if (kbOwner === side) {
+            // При атаке партнёры двигаются вперёд по полю, а не упираются в боковые углы.
+            const carrier = kbCarrier;
+            const progress = side === 'player' ? carrier.y : KB_HEIGHT - carrier.y;
+            const lane = i === 0 ? -105 : 105;
+            target = {
+              x: carrier.x + lane,
+              y: carrier.y + attackDirection * (progress > 300 ? 105 : 70)
+            };
+            // Если носитель уже рядом с воротами, открываемся перед тай-казаном.
+            if (Math.abs(carrier.y - enemyGoalY) < 190) {
+              target.y = enemyGoalY + (side === 'player' ? 95 : -95);
+              target.x = 360 + lane * 0.55;
+            }
+          } else {
+            // Один защитник преследует владельца улака, второй перекрывает прямой путь к воротам.
+            const chaser = team.slice(1).filter(item => item !== kbStunnedRider).reduce((best, item) =>
+              Math.hypot(item.x - kbCarrier.x, item.y - kbCarrier.y) < Math.hypot(best.x - kbCarrier.x, best.y - kbCarrier.y) ? item : best,
+              team.slice(1).find(item => item !== kbStunnedRider) || rider
+            );
+            if (rider === chaser) {
+              target = { x: kbCarrier.x, y: kbCarrier.y };
+            } else {
+              target = {
+                x: 360 + (kbCarrier.x - 360) * 0.35,
+                y: ownGoalY + (side === 'player' ? -145 : 145)
+              };
+            }
+          }
+          target = clampTarget(target.x, target.y);
+          moveKokBoruEntity(rider, target.x, target.y, KB_BASE_SPEED * 1.02, dt);
+        });
+      };
+
+      // Капитан компьютера атакует ворота только если сам несёт улак.
+      // Если улак у союзника, капитан открывается рядом, а не забегает без мяча в ворота.
+      let computerTarget;
+      if (!kbOwner) {
+        computerTarget = kbBall;
+      } else if (kbOwner === 'computer' && kbCarrier === kbComputer) {
+        computerTarget = { x: 360, y: 850 };
+      } else if (kbOwner === 'computer') {
+        computerTarget = clampTarget(kbCarrier.x + (kbComputer.x < kbCarrier.x ? -95 : 95), kbCarrier.y + 90);
+      } else {
+        computerTarget = { x: kbCarrier.x, y: kbCarrier.y };
+      }
+      if (kbComputer !== kbCarrier) moveKokBoruEntity(kbComputer, computerTarget.x, computerTarget.y, KB_BASE_SPEED, dt);
+      moveSupport(playerTeam, 'player');
+      moveSupport(computerTeam, 'computer');
+
+      // Если улак у ведомого всадника, он сам ведёт его прямо в тай-казан.
+      // Раньше формация останавливала партнёров примерно за 95 пикселей до цели.
+      if (kbOwner && kbCarrier && kbCarrier !== kbPlayer) {
+        const scoringGoalY = kbOwner === 'player' ? 65 : 835;
+        moveKokBoruEntity(kbCarrier, 360, scoringGoalY, KB_BASE_SPEED * 1.08, dt);
+      }
+
+      // Подбор мяча ближайшим всадником любой команды.
+      if (!kbOwner) {
+        const allRiders = [...playerTeam.map(rider => ({ rider, side: 'player' })), ...computerTeam.map(rider => ({ rider, side: 'computer' }))];
+        const closest = allRiders.reduce((best, item) => Math.hypot(item.rider.x-kbBall.x,item.rider.y-kbBall.y) < Math.hypot(best.rider.x-kbBall.x,best.rider.y-kbBall.y) ? item : best);
+        if (Math.hypot(closest.rider.x-kbBall.x, closest.rider.y-kbBall.y) < 37) {
+          kbOwner = closest.side;
+          kbCarrier = closest.rider;
+          kbStatusText = kbOwner === 'player' ? 'Кок бору Акылдын командасында! Жеткириңиз!' : 'Компьютер кок боруну алды! Токтотуңуз!';
+        }
+      } else if (kbStealCooldown <= 0) {
+        const defenders = kbOwner === 'player' ? computerTeam : playerTeam;
+        if (defenders.some(rider => Math.hypot(rider.x-kbCarrier.x, rider.y-kbCarrier.y) < 43)) {
+          const previousCarrier = kbCarrier;
+          kbStunnedRider = previousCarrier;
+          kbStunTime = 2;
+          kbOwner = kbOwner === 'player' ? 'computer' : 'player';
+          const newTeam = kbOwner === 'player' ? playerTeam : computerTeam;
+          kbCarrier = newTeam.reduce((best, rider) => Math.hypot(rider.x-kbBall.x,rider.y-kbBall.y) < Math.hypot(best.x-kbBall.x,best.y-kbBall.y) ? rider : best, newTeam[0]);
+          kbStealCooldown = 0.9;
+          kbStatusText = kbOwner === 'player' ? 'Кок бору кайра Акылдын командасында! Мурунку ээси 2 секундга эсин жоготту!' : 'Каршы команда кок боруну тартып алды! Мурунку ээси 2 секундга эсин жоготту!';
+          try { playKomuzPluck(kbOwner === 'player' ? 660 : 220, 0.16); } catch (error) {}
+        }
+      }
+
+      if (kbOwner && kbCarrier) {
+        kbBall.x = kbCarrier.x;
+        kbBall.y = kbCarrier.y + (kbOwner === 'player' ? -24 : 24);
+        if (kbOwner === 'player' && Math.hypot(kbCarrier.x - 360, kbCarrier.y - 65) < 55) scoreKokBoruGoal('player');
+        if (kbOwner === 'computer' && Math.hypot(kbCarrier.x - 360, kbCarrier.y - 835) < 55) scoreKokBoruGoal('computer');
+      }
+      updateKokBoruHud();
+    }
+
+    function scoreKokBoruGoal(side) {
+      if (kbGoalPause > 0 || kbEnded) return;
+      kbScores[side]++;
+      kbStatusText = side === 'player' ? '⚽ Гол! Акыл упай алды!' : 'Компьютер гол киргизди!';
+      kbOwner = null;
+      kbCarrier = null;
+      kbGoalPause = 1.4;
+      try { side === 'player' ? playSuccessChord() : playErrorBuzz(); } catch (error) {}
+      updateKokBoruHud();
+    }
+
+    function resetKokBoruPositions() {
+      // Все шесть всадников начинают у левой кромки, одной вертикальной колонной по центру арены.
+      kbPlayer = { x: 55, y: 262.5 };
+      kbPlayerTeam = [kbPlayer, { x: 55, y: 337.5 }, { x: 55, y: 412.5 }];
+      kbComputer = { x: 55, y: 487.5 };
+      kbComputerTeam = [kbComputer, { x: 55, y: 562.5 }, { x: 55, y: 637.5 }];
+      kbBall = { x: 360, y: 450 };
+      kbOwner = null;
+      kbCarrier = null;
+      kbStealCooldown = 0;
+      kbStunnedRider = null;
+      kbStunTime = 0;
+      kbStatusText = 'Кок бору кайра ортодо. Оюн уланат!';
+      drawKokBoru();
+    }
+
+    function updateKokBoruHud() {
+      const timer = Math.ceil(kbTimeLeft);
+      const minutes = String(Math.floor(timer / 60)).padStart(2, '0');
+      const seconds = String(timer % 60).padStart(2, '0');
+      const timerEl = document.getElementById('kb-timer');
+      if (timerEl) timerEl.textContent = `${minutes}:${seconds}`;
+      const playerScore = document.getElementById('kb-player-score');
+      const computerScore = document.getElementById('kb-computer-score');
+      if (playerScore) playerScore.textContent = kbScores.player;
+      if (computerScore) computerScore.textContent = kbScores.computer;
+      const staminaValue = document.getElementById('kb-stamina-value');
+      const staminaFill = document.getElementById('kb-stamina-fill');
+      if (staminaValue) staminaValue.textContent = `${Math.round(kbStamina)}%`;
+      if (staminaFill) staminaFill.style.height = `${kbStamina}%`;
+      const status = document.getElementById('kb-status');
+      if (status) status.textContent = kbStatusText;
+      const boostButton = document.getElementById('kb-boost-button');
+      if (boostButton) boostButton.disabled = !kbRunning || kbEnded || kbBoostTime > 0 || kbStamina < 36;
+    }
+
+    function finishKokBoruGame() {
+      kbEnded = true;
+      kbRunning = false;
+      const title = kbScores.player > kbScores.computer ? '🏆 Акыл жеңди!' : kbScores.computer > kbScores.player ? 'Компьютер жеңди!' : 'Тең чыгуу!';
+      document.getElementById('kb-result-title').textContent = title;
+      document.getElementById('kb-result-text').textContent = `Акыркы эсеп: Акыл ${kbScores.player} : ${kbScores.computer} Компьютер.`;
+      document.getElementById('kb-result').classList.remove('hidden');
+      kbStatusText = 'Үч мүнөт бүттү. Матч аяктады.';
+      updateKokBoruHud();
+      drawKokBoru();
+    }
+
+    function drawKokBoru() {
+      if (!kbCtx) return;
+      const ctx = kbCtx;
+      ctx.clearRect(0, 0, KB_WIDTH, KB_HEIGHT);
+      ctx.fillStyle = '#4d7c0f'; ctx.fillRect(0, 0, KB_WIDTH, KB_HEIGHT);
+      // Tall grass stripes
+      for (let i = 0; i < 9; i++) { ctx.fillStyle = i % 2 ? 'rgba(255,255,255,.045)' : 'rgba(20,83,45,.08)'; ctx.fillRect(i * 80, 0, 80, KB_HEIGHT); }
+      // Field boundary and markings
+      ctx.strokeStyle = '#fef3c7'; ctx.lineWidth = 5; ctx.strokeRect(20, 20, KB_WIDTH - 40, KB_HEIGHT - 40);
+      ctx.setLineDash([14, 12]); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(20, KB_HEIGHT / 2); ctx.lineTo(KB_WIDTH - 20, KB_HEIGHT / 2); ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(KB_WIDTH / 2, KB_HEIGHT / 2, 76, 0, Math.PI * 2); ctx.stroke();
+      // Smaller circular tai-kazans / scoring targets
+      ctx.save();
+      ctx.fillStyle = '#78350f';
+      ctx.beginPath(); ctx.arc(360, 65, 39, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(360, 835, 39, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(360, 65, 39, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(360, 835, 39, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#fff7ed'; ctx.font = 'bold 11px Nunito, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('АКЫЛ', 360, 69);
+      ctx.fillText('КОМПЬЮТЕР', 360, 839);
+      ctx.restore();
+      // Centre marker
+      ctx.fillStyle = 'rgba(254,243,199,.16)'; ctx.beginPath(); ctx.arc(360, 450, 20, 0, Math.PI * 2); ctx.fill();
+      kbComputerTeam.forEach((rider, i) => drawKokBoruRider(rider, '#1e3a8a', '🏇', i === 0 ? 'КОМПЬЮТЕР' : 'КОМАНДА'));
+      kbPlayerTeam.forEach((rider, i) => drawKokBoruRider(rider, '#b91c1c', '🐎', i === 0 ? 'АКЫЛ' : 'КОМАНДА'));
+      // Make the ulak clearly visible with a bright halo, outlined badge and large goat symbol.
+      ctx.save();
+      ctx.shadowColor = 'rgba(255,220,70,.95)'; ctx.shadowBlur = 28;
+      ctx.fillStyle = 'rgba(255,214,70,.32)'; ctx.beginPath(); ctx.arc(kbBall.x, kbBall.y, 35, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0; ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(kbBall.x, kbBall.y, 25, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fff7ed'; ctx.lineWidth = 4; ctx.stroke();
+      ctx.font = '40px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🐐', kbBall.x, kbBall.y - 1);
+      ctx.restore();
+      if (kbGoalPause > 0) { ctx.fillStyle = 'rgba(69,26,3,.75)'; ctx.fillRect(110, 390, 500, 120); ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 42px Nunito, sans-serif'; ctx.fillText('ГОЛ!', 360, 450); }
+      if (kbEnded) { ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(0, 0, KB_WIDTH, KB_HEIGHT); }
+    }
+
+    function drawKokBoruRider(rider, color, emoji, label) {
+      const ctx = kbCtx;
+      ctx.save();
+      ctx.fillStyle = color; ctx.beginPath(); ctx.arc(rider.x, rider.y, KB_PLAYER_RADIUS, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fef3c7'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.font = '23px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(emoji, rider.x, rider.y - 1);
+      if (rider === kbStunnedRider && kbStunTime > 0) {
+        ctx.font = 'bold 22px serif'; ctx.fillText('💫', rider.x, rider.y - 31);
+        ctx.font = 'bold 10px Nunito, sans-serif'; ctx.fillStyle = '#fef08a'; ctx.fillText(`ОГЛУШЁН ${kbStunTime.toFixed(1)}с`, rider.x, rider.y - 43);
+      }
+      // On narrow screens, the color legend identifies both sides; hide per-rider labels to keep the field clear.
+      if (!window.matchMedia('(max-width: 767px)').matches) {
+        ctx.fillStyle = '#fff7ed'; ctx.font = 'bold 11px Nunito, sans-serif'; ctx.fillText(label, rider.x, rider.y + 29);
+      }
+      ctx.restore();
     }
 
     /* ==================== RECIPE BOOK HUB ==================== */
@@ -2034,6 +3552,191 @@
       }
       animate();
     }
+
+
+    /* ==================== KYRGYZ KUROSH: RULE-BASED BOUT ==================== */
+    // Ruleset used: World Nomad Games published Kyrgyz Kurosh rules (5-minute bout).
+    // The canvas is a top-down educational simulation, not an official referee/scoring system.
+    const KU_W = 720, KU_H = 720, KU_CENTER = 360, KU_WORK_R = 247.5, KU_RED_R = 302.5, KU_MAT_R = 330;
+    let kuCanvas=null, kuCtx=null, kuRunning=false, kuEnded=false, kuFrame=null, kuLast=0;
+    let kuTime=300, kuScore={player:0,computer:0}, kuWarnings={player:0,computer:0};
+    let kuPlayer={x:315,y:360,vx:0,vy:0,angle:0}, kuBot={x:405,y:360,vx:0,vy:0,angle:Math.PI};
+    let kuKeys={up:false,down:false,left:false,right:false}, kuTouchBound=false;
+    let kuMessage='Эки балбан курдан эки колу менен кармап, калыстын ышкырыгын күтөт.';
+    let kuAttackWindow=0, kuBotAttackWindow=0, kuBotThink=1.8, kuFallTimer=0, kuFall={who:null,type:null,x:0,y:0,edge:false};
+    const KU_THROW_ANIM=0.85, KU_FALL_HOLD=1.35, KU_FALL_TOTAL=KU_THROW_ANIM+KU_FALL_HOLD;
+    let kuStarted=false, kuStartDelay=3, kuLastTechnique=null;
+    let kuLastAction={player:0,computer:0}, kuOralRemark={player:false,computer:false}, kuLastScorer=null;
+    function startKyrgyzKuroshGame(){
+      prepareGameScreen('screen-kurosh');
+      resetKuroshGame();
+      bindKuroshControls();
+      showGameRules('kurosh');
+    }
+    function stopKuroshGame(){kuRunning=false;if(kuFrame)cancelAnimationFrame(kuFrame);kuFrame=null;kuKeys={up:false,down:false,left:false,right:false};document.querySelectorAll('[data-ku-dir]').forEach(b=>b.classList.remove('is-pressed'));}
+    function resetKuroshGame(){
+      stopKuroshGame();kuCanvas=document.getElementById('kurosh-canvas');if(!kuCanvas)return;kuCtx=kuCanvas.getContext('2d');
+      kuTime=300;kuScore={player:0,computer:0};kuWarnings={player:0,computer:0};kuPlayer={x:315,y:360,vx:0,vy:0,angle:0};kuBot={x:405,y:360,vx:0,vy:0,angle:Math.PI};
+      kuEnded=false;kuLast=0;kuAttackWindow=0;kuBotAttackWindow=0;kuBotThink=1.8;kuFallTimer=0;kuFall={who:null,type:null,x:0,y:0,edge:false};kuLastScorer=null;kuLastTechnique=null;kuStarted=false;kuStartDelay=3;kuPendingWinner=null;const startNow=performance.now()/1000;kuLastAction={player:startNow,computer:startNow};kuOralRemark={player:false,computer:false};
+      kuMessage='Калыстын ышкырыгын күтүңүз. Эки кол курдан кармалган.';document.getElementById('ku-result')?.classList.add('hidden');updateKuroshHud();drawKurosh();kuRunning=false;
+    }
+    function bindKuroshControls(){if(kuTouchBound)return;kuTouchBound=true;document.querySelectorAll('[data-ku-dir]').forEach(button=>{const dir=button.dataset.kuDir;const release=e=>{e.preventDefault();kuKeys[dir]=false;button.classList.remove('is-pressed')};button.addEventListener('pointerdown',e=>{e.preventDefault();kuKeys[dir]=true;button.classList.add('is-pressed');try{button.setPointerCapture(e.pointerId)}catch(err){}});button.addEventListener('pointerup',release);button.addEventListener('pointercancel',release);button.addEventListener('lostpointercapture',release);});}
+    document.addEventListener('keydown',e=>{const active=document.getElementById('screen-kurosh')&&!document.getElementById('screen-kurosh').classList.contains('hidden');if(!active||kuEnded)return;const k=e.key.toLowerCase(),m={arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'};if(m[k]){e.preventDefault();kuKeys[m[k]]=true;}if(k===' '&&!e.repeat){e.preventDefault();tryKuroshMove();}});
+    document.addEventListener('keyup',e=>{const k=e.key.toLowerCase(),m={arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'};if(m[k])kuKeys[m[k]]=false;});
+    window.addEventListener('blur',()=>{kuKeys={up:false,down:false,left:false,right:false};});
+    function kuDistance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+    function kuClampToMat(r){r.x=Math.max(12,Math.min(708,r.x));r.y=Math.max(12,Math.min(708,r.y));}
+    function kuResetCenter(){kuPlayer={x:315,y:360,vx:0,vy:0,angle:0};kuBot={x:405,y:360,vx:0,vy:0,angle:Math.PI};kuAttackWindow=0;kuBotAttackWindow=0;kuFallTimer=0;}
+    function tryKuroshMove(){
+      if(!kuRunning||kuEnded||!kuStarted||kuFallTimer>0)return;
+      const d=kuDistance(kuPlayer,kuBot);
+      if(d>104){kuMessage='Ыкма үчүн атаандашка жакындап, курдан кармашыңыз керек.';updateKuroshHud();return;}
+      if(kuAttackWindow<=0){kuAttackWindow=10;kuLastAction.player=performance.now()/1000;kuMessage='Акыл бир колун курдан бошотту. 10 секунд ичинде ыкма жасаңыз!';updateKuroshHud();return;}
+      kuAttackWindow=0;kuLastAction.player=performance.now()/1000;
+      const toward=(kuPlayer.vx*(kuBot.x-kuPlayer.x)+kuPlayer.vy*(kuBot.y-kuPlayer.y))/Math.max(1,d);
+      const botOffBalance=Math.max(0,(Math.hypot(kuBot.vx,kuBot.vy)-45)/180);
+      const chance=Math.max(.12,Math.min(.78,.43+toward/650+botOffBalance));
+      if(Math.random()<chance){kuResolveThrow('player');}else{kuMessage='Атаандаш коргонуп, ыкманы токтотту. Эки кол кайра курда.';try{playErrorBuzz()}catch(e){}}
+      updateKuroshHud();
+    }
+    function kuAddWarning(side,reason){kuWarnings[side]++;kuLastAction[side]=performance.now()/1000;kuMessage=(side==='player'?'Акылга':'Компьютерге')+' эскертүү: '+reason+' ('+kuWarnings[side]+'/3).';if(kuWarnings[side]>=3){kuScore[side==='player'?'computer':'player']+=0;finishKuroshGame(side==='player'?'computer':'player','Үчүнчү эскертүү');}updateKuroshHud();}
+    function kuAward(side,points,reason){kuScore[side]+=points;kuLastScorer=side;kuMessage=(side==='player'?'Акыл':'Компьютер')+' '+points+' упай алды: '+reason+'.';if(Math.abs(kuScore.player-kuScore.computer)>=8){finishKuroshGame(side,'8 упай айырмасы');return;}updateKuroshHud();}
+    function kuResolveThrow(attacker){
+      kuLastTechnique=attacker;
+      const defender=attacker==='player'?'computer':'player', d=kuDistance(kuPlayer,kuBot), target=defender==='player'?kuPlayer:kuBot;
+      const bothFall=Math.random()<.045;
+      if(bothFall){kuFall={who:'both',type:'both',x:KU_CENTER,y:KU_CENTER,edge:false};kuFallTimer=KU_FALL_TOTAL;kuMessage='Эки балбан бир убакта жыгылды. Упай берилбейт.';return;}
+      const r=Math.hypot(target.x-KU_CENTER,target.y-KU_CENTER);const edge=r>=KU_WORK_R&&r<=KU_RED_R;
+      const roll=Math.random();let type=roll<.17?'back':roll<.52?'side':roll<.76?'stomach':'buttocks';
+      kuFall={who:defender,type,x:target.x,y:target.y,edge};kuFallTimer=KU_FALL_TOTAL;
+      if(type==='back'&&edge){kuMessage='Таза жеңиш! Атаандаш кызыл тилкеде эки далысы менен жыгылды.';kuPendingWinner=attacker;return;}
+      if(type==='back'){kuMessage='Атаандаш далысы менен жыгылды — таза жеңиш!';kuPendingWinner=attacker;return;}
+      const pts=type==='side'?2:1;kuAward(attacker,pts,type==='side'?'капталына жыгылды':type==='stomach'?'көмкөрөсүнөн жыгылды':'жамбашына отурду');
+    }
+    let kuPendingWinner=null;
+    function kuroshLoop(t){if(!kuRunning)return;const dt=Math.min((t-(kuLast||t))/1000,.04);kuLast=t;updateKurosh(dt);drawKurosh();kuFrame=requestAnimationFrame(kuroshLoop);}
+    function updateKurosh(dt){
+      if(kuEnded)return;
+      if(!kuStarted){kuStartDelay=Math.max(0,kuStartDelay-dt);if(kuStartDelay===0){kuStarted=true;kuLastAction={player:performance.now()/1000,computer:performance.now()/1000};kuMessage='Калыс ышкырды! Кыргыз күрөш башталды!';}updateKuroshHud();return;}
+      if(kuFallTimer>0){kuFallTimer=Math.max(0,kuFallTimer-dt);if(kuFallTimer===0){if(kuPendingWinner){const w=kuPendingWinner;kuPendingWinner=null;finishKuroshGame(w,'Таза жеңиш — далыга таштоо');return;}kuResetCenter();}updateKuroshHud();return;}
+      kuTime=Math.max(0,kuTime-dt);if(kuTime<=0){finishKuroshGame(null,'Убакыт бүттү');return;}
+      kuAttackWindow=Math.max(0,kuAttackWindow-dt);if(kuAttackWindow===0&&kuAttackWindow!==-1){/* automatic return of the hand to the belt after the 10-second attack window */}
+      const now=performance.now()/1000;if(kuAttackWindow===0&&kuMessage.includes('бир колун'))kuMessage='Акыл колун кайра курга койду.';
+      const dx=(kuKeys.right?1:0)-(kuKeys.left?1:0),dy=(kuKeys.down?1:0)-(kuKeys.up?1:0),mag=Math.hypot(dx,dy)||1;
+      kuPlayer.vx=dx/mag*150;kuPlayer.vy=dy/mag*150;kuPlayer.x+=kuPlayer.vx*dt;kuPlayer.y+=kuPlayer.vy*dt;kuClampToMat(kuPlayer);if(dx||dy)kuLastAction.player=now;
+      let bx=kuPlayer.x-kuBot.x,by=kuPlayer.y-kuBot.y,dist=Math.hypot(bx,by)||1;kuBotThink-=dt;
+      if(dist>73){kuBot.vx=bx/dist*112;kuBot.vy=by/dist*112;kuBot.x+=kuBot.vx*dt;kuBot.y+=kuBot.vy*dt;}
+      else{kuBot.vx=0;kuBot.vy=0;kuBot.x+=(-by/dist)*Math.sin(now*2.1)*17*dt;kuBot.y+=(bx/dist)*Math.sin(now*2.1)*17*dt;}
+      kuClampToMat(kuBot);if(dist>73||Math.abs(Math.sin(now*2.1))>.2)kuLastAction.computer=now;kuBot.angle=Math.atan2(kuPlayer.y-kuBot.y,kuPlayer.x-kuBot.x);kuPlayer.angle=Math.atan2(kuBot.y-kuPlayer.y,kuBot.x-kuPlayer.x);
+      if(dist<104){kuBotThink-=dt;if(kuBotThink<=0){kuBotThink=2.8+Math.random()*2.4;kuBotAttackWindow=10;if(Math.random()<.58){const playerMoving=Math.hypot(kuPlayer.vx,kuPlayer.vy)>30;const p=.34+(playerMoving?.12:0);if(Math.random()<p){kuResolveThrow('computer');}else{kuBotAttackWindow=0;kuMessage='Акыл компьютердин ыкмасынан коргонду.';}}else{kuBotAttackWindow=0;}}}
+      // The official working circle is 9 m; the red control strip is 1 m wide.
+      // Ordinary boundary crossings stop and restart in the centre; intentional evasion is penalized.
+      for(const [side,r] of [['player',kuPlayer],['computer',kuBot]]){if(r.x<30||r.x>690||r.y<30||r.y>690){const rx=r.x-KU_CENTER,ry=r.y-KU_CENTER;const vx=side==='player'?kuPlayer.vx:kuBot.vx,vy=side==='player'?kuPlayer.vy:kuBot.vy;const evading=(vx*rx+vy*ry)>0;if(evading){const other=side==='player'?'computer':'player';kuAddWarning(side,'атайылап килемден качты');if(!kuEnded)kuAward(other,1,'атаандаш килемден качты');}else{kuMessage='Килемдин чегинен чыкты. Балбандар борборго кайтарылды.';}kuResetCenter();break;}}
+      // Passivity: verbal notice first, then a formal warning and one point to the opponent.
+      for(const side of ['player','computer']){if(now-kuLastAction[side]>18){if(!kuOralRemark[side]){kuOralRemark[side]=true;kuMessage=(side==='player'?'Акылга':'Компьютерге')+' пассивдүүлүк боюнча оозеки эскертүү берилди.';}else{kuOralRemark[side]=false;kuLastAction[side]=now;kuAddWarning(side,'пассивдүү күрөш');if(!kuEnded)kuAward(side==='player'?'computer':'player',1,'пассивдүүлүк үчүн эскертүү');}}}
+      updateKuroshHud();
+    }
+    function updateKuroshHud(){const sec=Math.ceil(kuTime),t=document.getElementById('ku-timer');if(t)t.textContent=`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;const p=document.getElementById('ku-player-score');if(p)p.textContent=kuScore.player;const c=document.getElementById('ku-computer-score');if(c)c.textContent=kuScore.computer;const st=document.getElementById('ku-status');if(st)st.textContent=kuMessage;const b=document.getElementById('ku-move-button');if(b){b.textContent='ЫКМА';b.setAttribute('aria-label',kuAttackWindow>0?`Ыкма жасоо, ${Math.ceil(kuAttackWindow)} секунд калды`:'Ыкма жасоо');b.disabled=!kuRunning||kuEnded||!kuStarted||kuFallTimer>0;}const g=document.getElementById('ku-grip-state');if(g)g.textContent=kuAttackWindow>0?'БИР КОЛ БОШ':'ЭКИ КОЛ МЕНЕН';const w=document.getElementById('ku-warning-state');if(w)w.textContent=`Эскертүү — Акыл: ${kuWarnings.player}/3 · Бот: ${kuWarnings.computer}/3`;}
+    function finishKuroshGame(winner=null,reason='Убакыт бүттү'){
+      if(kuEnded)return;kuEnded=true;kuRunning=false;let result=winner;
+      if(!result){if(kuScore.player>kuScore.computer)result='player';else if(kuScore.computer>kuScore.player)result='computer';else if(kuWarnings.player>kuWarnings.computer)result='computer';else if(kuWarnings.computer>kuWarnings.player)result='player';else result=kuLastTechnique;}
+      const title=result==='player'?'🏆 Акыл жеңди!':result==='computer'?'Компьютер жеңди!':'Тең чыгуу!';document.getElementById('ku-result-title').textContent=title;
+      document.getElementById('ku-result-text').textContent=`Акыркы эсеп: Акыл ${kuScore.player} : ${kuScore.computer} Компьютер. ${reason}. Эскертүүлөр: Акыл ${kuWarnings.player}, компьютер ${kuWarnings.computer}.`;
+      document.getElementById('ku-result').classList.remove('hidden');kuMessage='Схватка аяктады.';updateKuroshHud();drawKurosh();
+    }
+    function drawKurosh(){if(!kuCtx)return;const c=kuCtx;c.clearRect(0,0,KU_W,KU_H);c.fillStyle='#b45309';c.fillRect(0,0,KU_W,KU_H);
+      // 12 x 12 m mat, 9 m working circle, and 1 m red control strip.
+      c.fillStyle='#d6a45f';c.fillRect(30,30,660,660);c.strokeStyle='#7c2d12';c.lineWidth=8;c.strokeRect(30,30,660,660);
+      c.fillStyle='#b91c1c';c.beginPath();c.arc(360,360,KU_MAT_R,0,Math.PI*2);c.arc(360,360,KU_RED_R,0,Math.PI*2,true);c.fill('evenodd');
+      c.fillStyle='#e8c58d';c.beginPath();c.arc(360,360,KU_WORK_R,0,Math.PI*2);c.fill();c.strokeStyle='#fff7ed';c.lineWidth=5;c.beginPath();c.arc(360,360,KU_WORK_R,0,Math.PI*2);c.stroke();
+      c.strokeStyle='rgba(120,53,15,.22)';c.lineWidth=2;for(let x=60;x<690;x+=55){c.beginPath();c.moveTo(x,35);c.lineTo(x,685);c.stroke();}for(let y=60;y<690;y+=55){c.beginPath();c.moveTo(35,y);c.lineTo(685,y);c.stroke();}
+      c.textAlign='center';c.font='bold 20px Nunito,sans-serif';c.fillStyle='#7f1d1d';c.fillText('12 × 12 м',360,22);c.fillStyle='#7f1d1d';c.fillText('АКЫЛ — КЫЗЫЛ БЕЛБОО',360,670);c.fillStyle='#1e3a8a';c.fillText('КОМПЬЮТЕР — КӨК БЕЛБОО',360,58);
+      if(kuFallTimer>0&&kuFall.who){
+        const fallProgress=Math.max(0,Math.min(1,(KU_FALL_TOTAL-kuFallTimer)/KU_THROW_ANIM));
+        if(kuFall.who==='both'){
+          drawFallenWrestler(c,kuPlayer,'#dc2626','#fee2e2',fallProgress,'side');
+          drawFallenWrestler(c,kuBot,'#2563eb','#dbeafe',fallProgress,'side');
+        }else{
+          const fallen=kuFall.who==='player'?kuPlayer:kuBot;
+          const standing=kuFall.who==='player'?kuBot:kuPlayer;
+          const fallenBelt=kuFall.who==='player'?'#dc2626':'#2563eb';
+          const fallenSkin=kuFall.who==='player'?'#fee2e2':'#dbeafe';
+          const standingBelt=kuFall.who==='player'?'#2563eb':'#dc2626';
+          const standingSkin=kuFall.who==='player'?'#dbeafe':'#fee2e2';
+          drawWrestler(c,standing,standingBelt,standingSkin,false);
+          drawFallenWrestler(c,fallen,fallenBelt,fallenSkin,fallProgress,kuFall.type);
+        }
+      }else{drawWrestler(c,kuBot,'#2563eb','#dbeafe',false);drawWrestler(c,kuPlayer,'#dc2626','#fee2e2',false);}
+      if(!kuStarted){c.fillStyle='rgba(0,0,0,.65)';c.fillRect(110,315,500,90);c.fillStyle='#fff';c.font='bold 30px Nunito';c.fillText(`КАЛЫСТЫН ЫШКЫРЫГЫ: ${Math.ceil(kuStartDelay)}`,360,370);}else if(kuAttackWindow>0){c.fillStyle='#7f1d1d';c.font='bold 18px Nunito';c.fillText('АКЫЛ: БИР КОЛ БОШОТУЛДУ',360,704);}
+    }
+    function drawWrestler(c,r,belt,skin){
+      c.save();
+      c.translate(r.x,r.y);
+      c.rotate(r.angle + Math.PI/2);
+      // Standing overhead model: head, torso and two bent arms.
+      c.fillStyle='rgba(55,35,15,.16)';c.beginPath();c.ellipse(0,0,43,34,0,0,Math.PI*2);c.fill();
+      c.lineCap='round';c.lineJoin='round';c.strokeStyle=skin;c.lineWidth=17;
+      c.beginPath();c.moveTo(-22,-8);c.lineTo(-39,-1);c.lineTo(-31,-25);c.moveTo(22,-8);c.lineTo(39,-1);c.lineTo(31,-25);c.stroke();
+      c.fillStyle=skin;c.beginPath();c.ellipse(0,-3,29,19,0,0,Math.PI*2);c.fill();
+      c.fillStyle=belt;c.fillRect(-25,-9,50,9);
+      c.fillStyle=skin;c.beginPath();c.arc(0,22,17,0,Math.PI*2);c.fill();
+      c.restore();
+    }
+
+    function drawFallenWrestler(c,r,belt,skin,progress=1,fallType='side'){
+      // Continuous overhead throw: bridge backwards, rotate through the air,
+      // then settle into a full-length grounded pose with visible legs.
+      const t=Math.max(0,Math.min(1,progress));
+      const smooth=(v)=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);};
+      const arch=smooth(t/0.24);
+      const turn=smooth((t-0.24)/0.52);
+      const settle=smooth((t-0.76)/0.24);
+      const dir=fallType==='side'?1:fallType==='back'?-1:fallType==='stomach'?0.72:0.45;
+      c.save();
+      c.translate(r.x, r.y - Math.sin(arch*Math.PI/2)*13*(1-turn));
+      c.rotate(r.angle + dir*(turn*Math.PI/2));
+      const airborne=Math.sin(turn*Math.PI);
+      c.translate(0,-airborne*15*(1-settle));
+      c.scale(1+0.08*airborne, 1-0.05*airborne);
+      c.lineCap='round'; c.lineJoin='round';
+      // Ground shadow grows as the wrestler lands.
+      c.fillStyle=`rgba(45,25,10,${0.12+0.13*settle})`;
+      c.beginPath(); c.ellipse(0,7,76,31,0,0,Math.PI*2); c.fill();
+      // Legs and feet are drawn throughout the throw, not swapped in suddenly.
+      c.strokeStyle=skin; c.lineWidth=17;
+      c.beginPath();
+      c.moveTo(17,-10); c.quadraticCurveTo(40,-24-12*airborne,59,-20-5*airborne);
+      c.moveTo(17,10); c.quadraticCurveTo(40,24+12*airborne,59,20+5*airborne); c.stroke();
+      c.fillStyle=skin;
+      c.beginPath(); c.ellipse(65,-20-5*airborne,10,6,-0.15,0,Math.PI*2); c.ellipse(65,20+5*airborne,10,6,0.15,0,Math.PI*2); c.fill();
+      // Arms swing outward during the throw, then rest on the mat.
+      c.lineWidth=15; c.beginPath();
+      c.moveTo(-17,-10); c.quadraticCurveTo(-34,-27-8*airborne,-51,-22);
+      c.moveTo(-17,10); c.quadraticCurveTo(-34,27+8*airborne,-51,22); c.stroke();
+      // Torso bends into a visible bridge before flattening onto the mat.
+      c.fillStyle=skin; c.beginPath();
+      const bend=(1-arch)*13*(1-turn);
+      c.moveTo(-28,-17); c.quadraticCurveTo(-8,-25-bend,18,-16);
+      c.quadraticCurveTo(35,0,18,16); c.quadraticCurveTo(-8,25+bend,-28,17);
+      c.quadraticCurveTo(-40,0,-28,-17); c.fill();
+      c.fillStyle=belt; c.fillRect(7,-18,10,36);
+      c.fillStyle=skin; c.beginPath(); c.arc(-43,0,18,0,Math.PI*2); c.fill();
+      c.restore();
+    }
+
   </script>
+
+  <div id="game-rules-overlay" class="hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex justify-end" role="dialog" aria-modal="true" aria-labelledby="game-rules-title">
+    <div class="w-1/2 max-w-none h-full overflow-y-auto bg-amber-50 border-l-8 border-amber-500 shadow-2xl p-5 sm:p-7 flex flex-col max-sm:w-full">
+      <div class="text-5xl mb-3" id="game-rules-icon">📜</div>
+      <p class="text-xs font-black tracking-widest text-amber-700 uppercase">Оюнга даярдык</p>
+      <h2 id="game-rules-title" class="text-3xl font-black text-red-900 mt-2">Оюндун эрежелери</h2>
+      <div id="game-rules-content" class="mt-5 text-amber-950 font-semibold leading-relaxed space-y-3"></div>
+      <div class="mt-auto pt-7">
+        <button id="game-rules-start" type="button" onclick="beginPreparedGame()" class="w-full rounded-2xl bg-green-700 hover:bg-green-800 text-white font-black text-xl py-4 shadow-lg">▶ Оюнду баштоо</button>
+        <p class="text-center text-xs text-amber-800 mt-3">Оюн ушул баскычты баскандан кийин башталат.</p>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
