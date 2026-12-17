@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Кыргыз Мурасы</title>
+  <title>Кыргыз Мурасы 🇰🇬</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -853,7 +853,7 @@
           Кыргыз Мурасы 🇰🇬
         </h1>
         <p class="text-amber-100 text-sm sm:text-base font-semibold mt-2 max-w-xl mx-auto">
-          Кыргызстандын маданий мурасы менен таанышыңыз! Улуттук тамак-аштарды, сүт азыктарын жана суусундуктарды даярдоону үйрөнүп, кыргыз элинин салттуу оюндарын ойноңуз.
+          Боз үйгө кош келиңиз! Улуттук тамак-аштарды, сүт азыктарын жана суусундуктарды кадам-кадам менен жасоону үйрөнөбүз. Ошондой эле Кыргызстандын улуттук оюндарын ойной аласыз!
         </p>
       </div>
 
@@ -1191,13 +1191,13 @@
               <p class="text-xs font-bold text-amber-800">Кызыл сызык — томпойдун болжолдуу учуу багыты.</p>
             </div>
             <button id="ordo-throw-btn" onclick="throwOrdoTompoi()" class="crimson-btn text-white font-black text-lg px-5 py-4 rounded-2xl shadow-lg" disabled>🎯 Томпой менен уруу</button>
-            <button onclick="resetOrdoGame()" class="gold-btn text-amber-950 font-black px-5 py-3 rounded-2xl">↻ Кайра баштоо</button>
+            <button onclick="replayOrdoGame()" class="gold-btn text-amber-950 font-black px-5 py-3 rounded-2xl">↻ Кайра баштоо</button>
           </div>
         </div>
         <div id="ordo-result" class="hidden mt-4 rounded-2xl border-2 border-green-500 bg-green-50 p-4 text-center">
           <div class="text-2xl font-black text-green-900" id="ordo-result-title">Жеңиш!</div>
           <p class="font-bold text-green-800 mt-1" id="ordo-result-text"></p>
-          <button onclick="resetOrdoGame()" class="green-btn text-white font-black px-6 py-3 rounded-xl mt-3">Дагы ойноо</button>
+          <button onclick="replayOrdoGame()" class="green-btn text-white font-black px-6 py-3 rounded-xl mt-3">Дагы ойноо</button>
           <button onclick="goToGamesMenu()" class="gold-btn text-amber-950 font-black px-6 py-3 rounded-xl mt-3 ml-2">Менюга кайтуу</button>
         </div>
       </div>
@@ -1237,11 +1237,11 @@
               <div id="togyz-message" class="mt-2 text-sm font-bold text-amber-950" aria-live="polite">Акылдын кезеги.</div>
               <div class="grid grid-cols-2 gap-2 mt-3 text-center"><div class="bg-amber-100 rounded-xl p-2"><div class="text-xs font-bold text-amber-800">Акыл</div><div id="togyz-akyl-total" class="text-xl font-black text-red-900">81</div></div><div class="bg-amber-100 rounded-xl p-2"><div class="text-xs font-bold text-amber-800">Компьютер</div><div id="togyz-computer-total" class="text-xl font-black text-red-900">81</div></div></div>
             </div>
-            <button onclick="resetTogyzGame()" class="gold-btn text-amber-950 font-black px-5 py-3 rounded-2xl">↻ Кайра баштоо</button>
+            <button onclick="replayTogyzGame()" class="gold-btn text-amber-950 font-black px-5 py-3 rounded-2xl">↻ Кайра баштоо</button>
             <button onclick="goToGamesMenu()" class="crimson-btn text-white font-black px-5 py-3 rounded-2xl">Менюга кайтуу</button>
           </div>
         </div>
-        <div id="togyz-result" class="hidden mt-4 rounded-2xl border-2 border-green-500 bg-green-50 p-4 text-center"><div id="togyz-result-title" class="text-2xl font-black text-green-900"></div><p id="togyz-result-text" class="font-bold text-green-800 mt-1"></p><button onclick="resetTogyzGame()" class="green-btn text-white font-black px-6 py-3 rounded-xl mt-3">Дагы ойноо</button><button onclick="goToGamesMenu()" class="gold-btn text-amber-950 font-black px-6 py-3 rounded-xl mt-3 ml-2">Менюга кайтуу</button></div>
+        <div id="togyz-result" class="hidden mt-4 rounded-2xl border-2 border-green-500 bg-green-50 p-4 text-center"><div id="togyz-result-title" class="text-2xl font-black text-green-900"></div><p id="togyz-result-text" class="font-bold text-green-800 mt-1"></p><button onclick="replayTogyzGame()" class="green-btn text-white font-black px-6 py-3 rounded-xl mt-3">Дагы ойноо</button><button onclick="goToGamesMenu()" class="gold-btn text-amber-950 font-black px-6 py-3 rounded-xl mt-3 ml-2">Менюга кайтуу</button></div>
       </div>
     </section>
 
@@ -1253,7 +1253,7 @@
         <div class="flex items-center justify-between gap-3 flex-wrap mb-3">
           <button onclick="goToGamesMenu()" class="gold-btn text-amber-950 font-black px-4 py-2 rounded-xl">← Оюндар</button>
           <div class="text-sm font-black text-amber-900">Акыл менен улуттук оюндар 🇰🇬</div>
-          <button onclick="resetKokBoruGame()" class="gold-btn text-amber-950 font-black px-4 py-2 rounded-xl">↻ Кайра баштоо</button>
+          <button onclick="replayKokBoruGame()" class="gold-btn text-amber-950 font-black px-4 py-2 rounded-xl">↻ Кайра баштоо</button>
         </div>
         <div class="text-center mb-3">
           <div class="text-4xl mb-1">🐎</div>
@@ -1295,7 +1295,7 @@
         <div id="kb-result" class="hidden mt-4 rounded-2xl border-2 border-green-500 bg-green-50 p-4 text-center">
           <div id="kb-result-title" class="text-2xl font-black text-green-900">Оюн бүттү!</div>
           <p id="kb-result-text" class="font-bold text-green-800 mt-1"></p>
-          <button onclick="resetKokBoruGame()" class="green-btn text-white font-black px-6 py-3 rounded-xl mt-3">Дагы ойноо</button>
+          <button onclick="replayKokBoruGame()" class="green-btn text-white font-black px-6 py-3 rounded-xl mt-3">Дагы ойноо</button>
           <button onclick="goToGamesMenu()" class="gold-btn text-amber-950 font-black px-6 py-3 rounded-xl mt-3 ml-2">Менюга кайтуу</button>
         </div>
       </div>
@@ -1307,7 +1307,7 @@
         <div class="flex items-center justify-between gap-3 flex-wrap mb-3">
           <button onclick="goToGamesMenu()" class="gold-btn text-amber-950 font-black px-4 py-2 rounded-xl">← Оюндар</button>
           <div class="text-sm font-black text-amber-900">Акыл менен улуттук оюндар 🇰🇬</div>
-          <button onclick="resetKuroshGame()" class="gold-btn text-amber-950 font-black px-4 py-2 rounded-xl">↻ Кайра баштоо</button>
+          <button onclick="replayKuroshGame()" class="gold-btn text-amber-950 font-black px-4 py-2 rounded-xl">↻ Кайра баштоо</button>
         </div>
         <div class="text-center mb-3">
           <div class="text-4xl mb-1">🤼</div>
@@ -1335,7 +1335,7 @@
           <button id="ku-move-button" onclick="tryKuroshMove()" class="crimson-btn kb-boost text-white shadow-lg shrink-0">ЫКМА</button>
         </div>
         <div class="hidden md:block text-center text-xs font-bold text-amber-900 mt-3">Башкаруу: WASD же жебелер · Бир колду бошотуу / ыкма: Space</div>
-        <div id="ku-result" class="hidden mt-4 rounded-2xl border-2 border-green-500 bg-green-50 p-4 text-center"><div id="ku-result-title" class="text-2xl font-black text-green-900">Оюн бүттү!</div><p id="ku-result-text" class="font-bold text-green-800 mt-1"></p><button onclick="resetKuroshGame()" class="green-btn text-white font-black px-6 py-3 rounded-xl mt-3">Дагы ойноо</button><button onclick="goToGamesMenu()" class="gold-btn text-amber-950 font-black px-6 py-3 rounded-xl mt-3 ml-2">Менюга кайтуу</button></div>
+        <div id="ku-result" class="hidden mt-4 rounded-2xl border-2 border-green-500 bg-green-50 p-4 text-center"><div id="ku-result-title" class="text-2xl font-black text-green-900">Оюн бүттү!</div><p id="ku-result-text" class="font-bold text-green-800 mt-1"></p><button onclick="replayKuroshGame()" class="green-btn text-white font-black px-6 py-3 rounded-xl mt-3">Дагы ойноо</button><button onclick="goToGamesMenu()" class="gold-btn text-amber-950 font-black px-6 py-3 rounded-xl mt-3 ml-2">Менюга кайтуу</button></div>
       </div>
     </section>
 
@@ -2359,6 +2359,31 @@
       document.getElementById('game-rules-content').innerHTML = rules.html;
       document.getElementById('game-rules-overlay').classList.remove('hidden');
     }
+    // Повторный запуск национальных игр без повторного открытия правил.
+    function replayOrdoGame() {
+      resetOrdoGame();
+      if (ordoTurn === 'computer') scheduleOrdoAi();
+    }
+
+    function replayTogyzGame() {
+      resetTogyzGame();
+    }
+
+    function replayKokBoruGame() {
+      resetKokBoruGame();
+      kbRunning = true;
+      kbLastFrame = 0;
+      kbAnimationId = requestAnimationFrame(kokBoruLoop);
+    }
+
+    function replayKuroshGame() {
+      resetKuroshGame();
+      kuRunning = true;
+      kuLast = 0;
+      kuFrame = requestAnimationFrame(kuroshLoop);
+      updateKuroshHud();
+    }
+
     function beginPreparedGame() {
       const game = pendingRulesGame;
       pendingRulesGame = null;
