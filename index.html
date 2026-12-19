@@ -1337,7 +1337,7 @@
           <div class="virtual-joystick md:hidden" id="ku-joystick" role="application" aria-label="Кыргыз күрөш үчүн кыймыл джойстиги">
             <span class="virtual-joystick__knob" id="ku-joystick-knob"></span><span class="virtual-joystick__label">КЫЙМЫЛ</span>
           </div>
-          <button id="ku-move-button" onclick="tryKuroshMove()" class="crimson-btn kb-boost text-white shadow-lg shrink-0" style="min-width:88px;min-height:88px;touch-action:manipulation">ЫКМА</button>
+          <button id="ku-move-button" type="button" class="crimson-btn kb-boost text-white shadow-lg shrink-0" style="min-width:88px;min-height:88px;touch-action:none;position:relative;z-index:20;pointer-events:auto">ЫКМА</button>
         </div>
         <div class="hidden md:block text-center text-xs font-bold text-amber-900 mt-3">Башкаруу: WASD же жебелер · Бир колду бошотуу / ыкма: Space</div>
         <div id="ku-result" class="hidden mt-4 rounded-2xl border-2 border-green-500 bg-green-50 p-4 text-center"><div id="ku-result-title" class="text-2xl font-black text-green-900">Оюн бүттү!</div><p id="ku-result-text" class="font-bold text-green-800 mt-1"></p><button onclick="replayKuroshGame()" class="green-btn text-white font-black px-6 py-3 rounded-xl mt-3">Дагы ойноо</button><button onclick="goToGamesMenu()" class="gold-btn text-amber-950 font-black px-6 py-3 rounded-xl mt-3 ml-2">Менюга кайтуу</button></div>
@@ -3637,7 +3637,23 @@
       kuEnded=false;kuLast=0;kuAttackWindow=0;kuBotAttackWindow=0;kuBotThink=1.8;kuFallTimer=0;kuFall={who:null,type:null,x:0,y:0,edge:false};kuLastScorer=null;kuLastTechnique=null;kuStarted=false;kuStartDelay=3;kuPendingWinner=null;const startNow=performance.now()/1000;kuLastAction={player:startNow,computer:startNow};kuOralRemark={player:false,computer:false};
       kuMessage='Калыстын ышкырыгын күтүңүз. Эки кол курдан кармалган.';document.getElementById('ku-result')?.classList.add('hidden');updateKuroshHud();drawKurosh();kuRunning=false;
     }
-    function bindKuroshControls(){if(kuTouchBound)return;kuTouchBound=true;bindVirtualJoystick('ku-joystick','ku-joystick-knob',(direction,active)=>{kuKeys[direction]=active;});document.querySelectorAll('[data-ku-dir]').forEach(button=>{const dir=button.dataset.kuDir;const release=e=>{e.preventDefault();kuKeys[dir]=false;button.classList.remove('is-pressed')};button.addEventListener('pointerdown',e=>{e.preventDefault();kuKeys[dir]=true;button.classList.add('is-pressed');try{button.setPointerCapture(e.pointerId)}catch(err){}});button.addEventListener('pointerup',release);button.addEventListener('pointercancel',release);button.addEventListener('lostpointercapture',release);});}
+    function bindKuroshControls(){
+      if(kuTouchBound)return;
+      kuTouchBound=true;
+      bindVirtualJoystick('ku-joystick','ku-joystick-knob',(direction,active)=>{kuKeys[direction]=active;});
+      // Отдельный pointerdown позволяет нажимать ЫКМА вторым пальцем,
+      // пока первый палец продолжает удерживать джойстик.
+      const moveButton=document.getElementById('ku-move-button');
+      if(moveButton&&moveButton.dataset.bound!=='true'){
+        moveButton.dataset.bound='true';
+        moveButton.addEventListener('pointerdown',event=>{
+          event.preventDefault();
+          event.stopPropagation();
+          if(event.isPrimary||event.pointerType==='touch')tryKuroshMove();
+        },{passive:false});
+      }
+      document.querySelectorAll('[data-ku-dir]').forEach(button=>{const dir=button.dataset.kuDir;const release=e=>{e.preventDefault();kuKeys[dir]=false;button.classList.remove('is-pressed')};button.addEventListener('pointerdown',e=>{e.preventDefault();kuKeys[dir]=true;button.classList.add('is-pressed');try{button.setPointerCapture(e.pointerId)}catch(err){}});button.addEventListener('pointerup',release);button.addEventListener('pointercancel',release);button.addEventListener('lostpointercapture',release);});
+    }
     document.addEventListener('keydown',e=>{const active=document.getElementById('screen-kurosh')&&!document.getElementById('screen-kurosh').classList.contains('hidden');if(!active||kuEnded)return;const k=e.key.toLowerCase(),m={arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'};if(m[k]){e.preventDefault();kuKeys[m[k]]=true;}if(k===' '&&!e.repeat){e.preventDefault();tryKuroshMove();}});
     document.addEventListener('keyup',e=>{const k=e.key.toLowerCase(),m={arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'};if(m[k])kuKeys[m[k]]=false;});
     window.addEventListener('blur',()=>{kuKeys={up:false,down:false,left:false,right:false};});
