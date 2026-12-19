@@ -1276,7 +1276,7 @@
           <span class="kb-team-legend__item kb-team-legend__item--player"><span class="kb-team-legend__dot"></span> СЕНИН КОМАНДА</span>
           <span class="kb-team-legend__item kb-team-legend__item--opponent"><span class="kb-team-legend__dot"></span> КАРШЫЛАС</span>
         </div>
-        <div class="kb-game-stage bg-amber-950 rounded-2xl p-2 sm:p-3 border-4 border-amber-800">
+        <div class="kb-game-stage relative bg-amber-950 rounded-2xl p-2 sm:p-3 border-4 border-amber-800">
           <div class="kb-field-wrap">
             <canvas id="kokboru-canvas" width="720" height="900" aria-label="Көк бөрү оюн талаасы. Акылды клавиатура же экрандагы баскычтар менен башкарыңыз."></canvas>
           </div>
@@ -1325,7 +1325,7 @@
           <div class="bg-amber-100 border-2 border-amber-500 rounded-2xl p-2"><div class="text-[10px] sm:text-xs font-black text-amber-900">УБАКЫТ</div><div id="ku-timer" class="text-2xl sm:text-3xl font-black text-red-900">05:00</div></div>
           <div class="bg-slate-900 text-white rounded-2xl p-2"><div class="text-[10px] sm:text-xs font-black">КОМПЬЮТЕР</div><div id="ku-computer-score" class="text-2xl sm:text-3xl font-black text-yellow-300">0</div></div>
         </div>
-        <div class="kb-game-stage bg-amber-950 rounded-2xl p-2 sm:p-3 border-4 border-amber-800">
+        <div class="kb-game-stage relative bg-amber-950 rounded-2xl p-2 sm:p-3 border-4 border-amber-800">
           <div class="kb-field-wrap"><canvas id="kurosh-canvas" width="720" height="720" aria-label="Кыргыз күрөш аренасы. Акылды клавиатура же экрандагы баскычтар менен башкарыңыз."></canvas></div>
           <aside class="kb-side-controls" aria-label="Кыргыз күрөш башкаруусу">
             <div class="kb-stamina-panel text-center"><span class="kb-stamina-title">🤼 КАРМОО</span><span class="text-xs font-black text-amber-100 block mt-2">Эки кол менен курдан кармоо</span><span id="ku-grip-state" class="text-sm font-black text-yellow-300 block mt-2">КАРМАЛДЫ</span><span id="ku-warning-state" class="text-xs font-bold text-white block mt-3">Эскертүү: 0 / 3</span></div>
@@ -2377,19 +2377,53 @@
       resetTogyzGame();
     }
 
+    let gameCountdownInterval = null;
+
+    function startGameAfterCountdown(game) {
+      const overlay = document.getElementById('game-countdown-overlay');
+      const number = document.getElementById('game-countdown-number');
+      const stage = document.querySelector(game === 'kokboru' ? '#screen-kokboru .kb-game-stage' : '#screen-kurosh .kb-game-stage');
+      if (gameCountdownInterval) clearInterval(gameCountdownInterval);
+      // Keep the countdown inside the active game's play area, not over the whole page.
+      if (stage && overlay.parentElement !== stage) stage.appendChild(overlay);
+      let count = 3;
+      overlay.classList.remove('hidden');
+      number.textContent = count;
+      gameCountdownInterval = setInterval(() => {
+        count -= 1;
+        if (count > 0) {
+          number.textContent = count;
+          return;
+        }
+        clearInterval(gameCountdownInterval);
+        gameCountdownInterval = null;
+        overlay.classList.add('hidden');
+        if (game === 'kokboru') {
+          kbRunning = true;
+          kbLastFrame = 0;
+          kbAnimationId = requestAnimationFrame(kokBoruLoop);
+        }
+        if (game === 'kurosh') {
+          kuStarted = true;
+          kuStartDelay = 0;
+          kuLastAction = { player: performance.now()/1000, computer: performance.now()/1000 };
+          kuMessage = 'Калыс ышкырды! Кыргыз күрөш башталды!';
+          kuRunning = true;
+          kuLast = 0;
+          kuFrame = requestAnimationFrame(kuroshLoop);
+          updateKuroshHud();
+        }
+      }, 1000);
+    }
+
     function replayKokBoruGame() {
       resetKokBoruGame();
-      kbRunning = true;
-      kbLastFrame = 0;
-      kbAnimationId = requestAnimationFrame(kokBoruLoop);
+      startGameAfterCountdown('kokboru');
     }
 
     function replayKuroshGame() {
       resetKuroshGame();
-      kuRunning = true;
-      kuLast = 0;
-      kuFrame = requestAnimationFrame(kuroshLoop);
-      updateKuroshHud();
+      startGameAfterCountdown('kurosh');
     }
 
     function beginPreparedGame() {
@@ -2398,8 +2432,7 @@
       document.getElementById('game-rules-overlay').classList.add('hidden');
       try { playKomuzPluck(587.33, 0.2); } catch (error) { console.error('Audio:', error); }
       if (game === 'ordo') { if (ordoTurn === 'computer') scheduleOrdoAi(); else updateOrdoAim(); }
-      if (game === 'kokboru') { kbRunning = true; kbLastFrame = 0; kbAnimationId = requestAnimationFrame(kokBoruLoop); }
-      if (game === 'kurosh') { kuRunning = true; kuLast = 0; kuFrame = requestAnimationFrame(kuroshLoop); }
+      if (game === 'kokboru' || game === 'kurosh') startGameAfterCountdown(game);
     }
     // Кнопка использует inline onclick, поскольку модальное окно расположено после основного script-блока.
 
@@ -3798,6 +3831,13 @@
     }
 
   </script>
+
+  <div id="game-countdown-overlay" class="hidden absolute inset-0 z-[40] rounded-xl bg-black/65 backdrop-blur-sm flex items-center justify-center pointer-events-none" aria-live="assertive" aria-label="Обратный отсчёт до начала игры">
+    <div class="text-center">
+      <div class="text-white text-xl sm:text-2xl font-black tracking-widest mb-3">ПРИГОТОВЬТЕСЬ</div>
+      <div id="game-countdown-number" class="text-white text-8xl sm:text-9xl font-black drop-shadow-2xl">3</div>
+    </div>
+  </div>
 
   <div id="game-rules-overlay" class="hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex justify-end" role="dialog" aria-modal="true" aria-labelledby="game-rules-title">
     <div class="w-1/2 max-w-none h-full overflow-y-auto bg-amber-50 border-l-8 border-amber-500 shadow-2xl p-5 sm:p-7 flex flex-col max-sm:w-full">
