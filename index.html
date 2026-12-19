@@ -508,6 +508,11 @@
 
 
     #kurosh-canvas { display:block; width:100%; height:auto; border-radius:.75rem; touch-action:none; }
+    .virtual-joystick { position:relative; width:120px; height:120px; flex:0 0 120px; border:3px solid rgba(245,158,11,.95); border-radius:50%; background:radial-gradient(circle,rgba(254,243,199,.24) 0 42%,rgba(120,53,15,.86) 44% 100%); box-shadow:inset 0 0 0 2px rgba(255,255,255,.12),0 4px 12px rgba(0,0,0,.25); touch-action:none; user-select:none; -webkit-user-select:none; display:grid; place-items:center; }
+    .virtual-joystick__knob { position:absolute; left:50%; top:50%; width:48px; height:48px; margin:-24px 0 0 -24px; border:3px solid #fff7ed; border-radius:50%; background:linear-gradient(145deg,#fbbf24,#b45309); box-shadow:0 3px 8px rgba(0,0,0,.35); pointer-events:none; will-change:transform; }
+    .virtual-joystick__label { position:absolute; bottom:-20px; left:0; right:0; color:#fef3c7; font-size:10px; line-height:1; font-weight:900; text-align:center; letter-spacing:.04em; pointer-events:none; }
+    @media(max-width:480px){.virtual-joystick{width:108px;height:108px;flex-basis:108px;}}
+
     .kb-control { width:48px; height:48px; border:2px solid #b45309; border-radius:13px; background:#fef3c7; color:#7f1d1d; font-weight:900; font-size:20px; box-shadow:0 3px 0 #92400e; touch-action:none; user-select:none; }
     .kb-control.is-pressed { transform:translateY(2px); box-shadow:0 1px 0 #92400e; background:#fde68a; }
     .kb-control:active { background:#fde68a; }
@@ -1285,9 +1290,8 @@
         <p id="kb-status" class="text-xs sm:text-sm font-bold text-amber-900 mt-2 text-center" aria-live="polite">Кок бору талаанын ортосунда. Баштаңыз!</p>
         <p class="text-[11px] font-bold text-amber-800 text-center mt-1">Камчы бир басууда 3 секунддук ылдамдык берет. Чыдамкайлык акырындап калыбына келет.</p>
         <div id="kokboru-touch-controls" class="mt-3 flex items-center justify-between gap-3 md:hidden">
-          <div class="grid grid-cols-3 grid-rows-2 gap-2">
-            <span></span><button class="kb-control" data-kb-dir="up" aria-label="Жогору">▲</button><span></span>
-            <button class="kb-control" data-kb-dir="left" aria-label="Солго">◀</button><button class="kb-control" data-kb-dir="down" aria-label="Төмөн">▼</button><button class="kb-control" data-kb-dir="right" aria-label="Оңго">▶</button>
+          <div class="virtual-joystick" id="kb-joystick" role="application" aria-label="Көк бөрү үчүн кыймыл джойстиги">
+            <span class="virtual-joystick__knob" id="kb-joystick-knob"></span><span class="virtual-joystick__label">КЫЙМЫЛ</span>
           </div>
           <div class="text-xs font-bold text-amber-900 text-right">Башкаруу<br>WASD / жебелер<br>Камчы: Space</div>
         </div>
@@ -1328,9 +1332,8 @@
         <p id="ku-status" class="text-xs sm:text-sm font-bold text-amber-900 mt-2 text-center" aria-live="polite">Акыл менен атаандаш борбордо. Баштаңыз!</p>
         <p class="text-[11px] font-bold text-amber-800 text-center mt-1">WASD / жебелер — кыймыл. Space — бир колду бошотуу, андан кийин кайра басып ыкма жасоо. 10 секунд ичинде ыкманы аткарыңыз.</p>
         <div id="ku-touch-controls" class="mt-3 flex items-center justify-between gap-3">
-          <div class="grid grid-cols-3 grid-rows-2 gap-2 md:hidden">
-            <span></span><button class="kb-control" data-ku-dir="up" aria-label="Жогору">▲</button><span></span>
-            <button class="kb-control" data-ku-dir="left" aria-label="Солго">◀</button><button class="kb-control" data-ku-dir="down" aria-label="Төмөн">▼</button><button class="kb-control" data-ku-dir="right" aria-label="Оңго">▶</button>
+          <div class="virtual-joystick md:hidden" id="ku-joystick" role="application" aria-label="Кыргыз күрөш үчүн кыймыл джойстиги">
+            <span class="virtual-joystick__knob" id="ku-joystick-knob"></span><span class="virtual-joystick__label">КЫЙМЫЛ</span>
           </div>
           <button id="ku-move-button" onclick="tryKuroshMove()" class="crimson-btn kb-boost text-white shadow-lg shrink-0">ЫКМА</button>
         </div>
@@ -2449,7 +2452,7 @@
       document.getElementById('ordo-angle-value').textContent = `${ordoAngle}°`;
       document.getElementById('ordo-power-value').textContent = `${ordoPower}%`;
       const radians = ordoAngle * Math.PI / 180;
-      const distance = 35 + ordoPower * 1.25;
+      const distance = 35 + ordoPower * 2.35;
       ordoAim = {
         x: Math.max(0, Math.min(360, 180 + Math.cos(radians) * distance)),
         y: Math.max(0, Math.min(300, 270 - Math.sin(radians) * distance))
@@ -2677,9 +2680,22 @@
       kbRunning = false; // запуск только после подтверждения правил
     }
 
+    function bindVirtualJoystick(elementId, knobId, setDirection) {
+      const base=document.getElementById(elementId), knob=document.getElementById(knobId);
+      if(!base||!knob||base.dataset.bound==='true') return;
+      base.dataset.bound='true';
+      const travel=32, dirs=['up','down','left','right'];
+      const reset=event=>{if(event)event.preventDefault();dirs.forEach(d=>setDirection(d,false));knob.style.transform='translate(0px,0px)';};
+      const move=event=>{const r=base.getBoundingClientRect();let dx=event.clientX-(r.left+r.width/2),dy=event.clientY-(r.top+r.height/2);const len=Math.hypot(dx,dy);if(len>travel){dx=dx/len*travel;dy=dy/len*travel;}knob.style.transform=`translate(${dx}px,${dy}px)`;const dead=8;setDirection('left',dx < -dead);setDirection('right',dx > dead);setDirection('up',dy < -dead);setDirection('down',dy > dead);};
+      base.addEventListener('pointerdown',e=>{e.preventDefault();try{base.setPointerCapture(e.pointerId);}catch(err){}move(e);});
+      base.addEventListener('pointermove',e=>{if(base.hasPointerCapture&&base.hasPointerCapture(e.pointerId)){e.preventDefault();move(e);}});
+      ['pointerup','pointercancel','lostpointercapture'].forEach(type=>base.addEventListener(type,reset));
+    }
+
     function bindKokBoruControls() {
       if (kbTouchBound) return;
       kbTouchBound = true;
+      bindVirtualJoystick('kb-joystick','kb-joystick-knob',(direction,active)=>{kbKeys[direction]=active;});
       document.querySelectorAll('[data-kb-dir]').forEach(button => {
         const dir = button.dataset.kbDir;
         const release = event => { event.preventDefault(); kbKeys[dir] = false; button.classList.remove('is-pressed'); };
@@ -3601,14 +3617,14 @@
       bindKuroshControls();
       showGameRules('kurosh');
     }
-    function stopKuroshGame(){kuRunning=false;if(kuFrame)cancelAnimationFrame(kuFrame);kuFrame=null;kuKeys={up:false,down:false,left:false,right:false};document.querySelectorAll('[data-ku-dir]').forEach(b=>b.classList.remove('is-pressed'));}
+    function stopKuroshGame(){kuRunning=false;if(kuFrame)cancelAnimationFrame(kuFrame);kuFrame=null;kuKeys={up:false,down:false,left:false,right:false};const knob=document.getElementById('ku-joystick-knob');if(knob)knob.style.transform='translate(0px,0px)';document.querySelectorAll('[data-ku-dir]').forEach(b=>b.classList.remove('is-pressed'));}
     function resetKuroshGame(){
       stopKuroshGame();kuCanvas=document.getElementById('kurosh-canvas');if(!kuCanvas)return;kuCtx=kuCanvas.getContext('2d');
       kuTime=300;kuScore={player:0,computer:0};kuWarnings={player:0,computer:0};kuPlayer={x:315,y:360,vx:0,vy:0,angle:0};kuBot={x:405,y:360,vx:0,vy:0,angle:Math.PI};
       kuEnded=false;kuLast=0;kuAttackWindow=0;kuBotAttackWindow=0;kuBotThink=1.8;kuFallTimer=0;kuFall={who:null,type:null,x:0,y:0,edge:false};kuLastScorer=null;kuLastTechnique=null;kuStarted=false;kuStartDelay=3;kuPendingWinner=null;const startNow=performance.now()/1000;kuLastAction={player:startNow,computer:startNow};kuOralRemark={player:false,computer:false};
       kuMessage='Калыстын ышкырыгын күтүңүз. Эки кол курдан кармалган.';document.getElementById('ku-result')?.classList.add('hidden');updateKuroshHud();drawKurosh();kuRunning=false;
     }
-    function bindKuroshControls(){if(kuTouchBound)return;kuTouchBound=true;document.querySelectorAll('[data-ku-dir]').forEach(button=>{const dir=button.dataset.kuDir;const release=e=>{e.preventDefault();kuKeys[dir]=false;button.classList.remove('is-pressed')};button.addEventListener('pointerdown',e=>{e.preventDefault();kuKeys[dir]=true;button.classList.add('is-pressed');try{button.setPointerCapture(e.pointerId)}catch(err){}});button.addEventListener('pointerup',release);button.addEventListener('pointercancel',release);button.addEventListener('lostpointercapture',release);});}
+    function bindKuroshControls(){if(kuTouchBound)return;kuTouchBound=true;bindVirtualJoystick('ku-joystick','ku-joystick-knob',(direction,active)=>{kuKeys[direction]=active;});document.querySelectorAll('[data-ku-dir]').forEach(button=>{const dir=button.dataset.kuDir;const release=e=>{e.preventDefault();kuKeys[dir]=false;button.classList.remove('is-pressed')};button.addEventListener('pointerdown',e=>{e.preventDefault();kuKeys[dir]=true;button.classList.add('is-pressed');try{button.setPointerCapture(e.pointerId)}catch(err){}});button.addEventListener('pointerup',release);button.addEventListener('pointercancel',release);button.addEventListener('lostpointercapture',release);});}
     document.addEventListener('keydown',e=>{const active=document.getElementById('screen-kurosh')&&!document.getElementById('screen-kurosh').classList.contains('hidden');if(!active||kuEnded)return;const k=e.key.toLowerCase(),m={arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'};if(m[k]){e.preventDefault();kuKeys[m[k]]=true;}if(k===' '&&!e.repeat){e.preventDefault();tryKuroshMove();}});
     document.addEventListener('keyup',e=>{const k=e.key.toLowerCase(),m={arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'};if(m[k])kuKeys[m[k]]=false;});
     window.addEventListener('blur',()=>{kuKeys={up:false,down:false,left:false,right:false};});
