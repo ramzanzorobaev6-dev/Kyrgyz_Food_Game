@@ -1295,7 +1295,7 @@
           <div class="virtual-joystick" id="kb-joystick" role="application" aria-label="Көк бөрү үчүн кыймыл джойстиги">
             <span class="virtual-joystick__knob" id="kb-joystick-knob"></span><span class="virtual-joystick__label">КЫЙМЫЛ</span>
           </div>
-          <button id="kb-touch-boost" type="button" onclick="activateKokBoruBoost()" class="crimson-btn kb-boost text-white shadow-lg shrink-0" style="width:auto;min-width:104px;min-height:52px;padding:10px 14px;font-size:14px;border-radius:16px;white-space:nowrap;flex:0 0 auto;touch-action:manipulation">⚡ КАМЧЫ</button>
+          <button id="kb-touch-boost" type="button" class="crimson-btn kb-boost text-white shadow-lg shrink-0" style="width:auto;min-width:104px;min-height:52px;padding:10px 14px;font-size:14px;border-radius:16px;white-space:nowrap;flex:0 0 auto;touch-action:none;position:relative;z-index:20;pointer-events:auto">⚡ КАМЧЫ</button>
         </div>
         <div class="hidden md:block text-center text-xs font-bold text-amber-900 mt-3">Башкаруу: WASD же жебелер · Камчы: Space</div>
         <div id="kb-result" class="hidden mt-4 rounded-2xl border-2 border-green-500 bg-green-50 p-4 text-center">
@@ -2698,6 +2698,17 @@
       if (kbTouchBound) return;
       kbTouchBound = true;
       bindVirtualJoystick('kb-joystick','kb-joystick-knob',(direction,active)=>{kbKeys[direction]=active;});
+      // Pointerdown, а не click: на телефоне отдельная кнопка срабатывает
+      // даже когда другой палец продолжает удерживать джойстик.
+      const boostButton = document.getElementById('kb-touch-boost');
+      if (boostButton && boostButton.dataset.bound !== 'true') {
+        boostButton.dataset.bound = 'true';
+        boostButton.addEventListener('pointerdown', event => {
+          event.preventDefault();
+          event.stopPropagation();
+          if (event.isPrimary || event.pointerType === 'touch') activateKokBoruBoost();
+        }, { passive: false });
+      }
       document.querySelectorAll('[data-kb-dir]').forEach(button => {
         const dir = button.dataset.kbDir;
         const release = event => { event.preventDefault(); kbKeys[dir] = false; button.classList.remove('is-pressed'); };
