@@ -508,10 +508,10 @@
 
 
     #kurosh-canvas { display:block; width:100%; height:auto; border-radius:.75rem; touch-action:none; }
-    .virtual-joystick { position:relative; width:120px; height:120px; flex:0 0 120px; border:3px solid rgba(245,158,11,.95); border-radius:50%; background:radial-gradient(circle,rgba(254,243,199,.24) 0 42%,rgba(120,53,15,.86) 44% 100%); box-shadow:inset 0 0 0 2px rgba(255,255,255,.12),0 4px 12px rgba(0,0,0,.25); touch-action:none; user-select:none; -webkit-user-select:none; display:grid; place-items:center; }
-    .virtual-joystick__knob { position:absolute; left:50%; top:50%; width:48px; height:48px; margin:-24px 0 0 -24px; border:3px solid #fff7ed; border-radius:50%; background:linear-gradient(145deg,#fbbf24,#b45309); box-shadow:0 3px 8px rgba(0,0,0,.35); pointer-events:none; will-change:transform; }
+    .virtual-joystick { position:relative; width:240px; height:240px; flex:0 0 240px; border:3px solid rgba(245,158,11,.95); border-radius:50%; background:radial-gradient(circle,rgba(254,243,199,.24) 0 42%,rgba(120,53,15,.86) 44% 100%); box-shadow:inset 0 0 0 2px rgba(255,255,255,.12),0 4px 12px rgba(0,0,0,.25); touch-action:none; user-select:none; -webkit-user-select:none; display:grid; place-items:center; }
+    .virtual-joystick__knob { position:absolute; left:50%; top:50%; width:96px; height:96px; margin:-48px 0 0 -48px; border:3px solid #fff7ed; border-radius:50%; background:linear-gradient(145deg,#fbbf24,#b45309); box-shadow:0 3px 8px rgba(0,0,0,.35); pointer-events:none; will-change:transform; }
     .virtual-joystick__label { position:absolute; bottom:-20px; left:0; right:0; color:#fef3c7; font-size:10px; line-height:1; font-weight:900; text-align:center; letter-spacing:.04em; pointer-events:none; }
-    @media(max-width:480px){.virtual-joystick{width:108px;height:108px;flex-basis:108px;}}
+    @media(max-width:480px){.virtual-joystick{width:216px;height:216px;flex-basis:216px;}.virtual-joystick__knob{width:86px;height:86px;margin:-43px 0 0 -43px;}}
 
     .kb-control { width:48px; height:48px; border:2px solid #b45309; border-radius:13px; background:#fef3c7; color:#7f1d1d; font-weight:900; font-size:20px; box-shadow:0 3px 0 #92400e; touch-action:none; user-select:none; }
     .kb-control.is-pressed { transform:translateY(2px); box-shadow:0 1px 0 #92400e; background:#fde68a; }
@@ -562,6 +562,8 @@
     }
 
     /* Kok Boru already uses a portrait canvas; cap its physical display size. */
+    #screen-kokboru #kokboru-touch-controls { align-items:center; gap:12px; }
+    #screen-kurosh #ku-touch-controls { align-items:center; gap:12px; }
     #screen-kokboru .kb-game-stage {
       width: min(100%, 620px);
       margin-inline: auto;
@@ -1293,7 +1295,7 @@
           <div class="virtual-joystick" id="kb-joystick" role="application" aria-label="Көк бөрү үчүн кыймыл джойстиги">
             <span class="virtual-joystick__knob" id="kb-joystick-knob"></span><span class="virtual-joystick__label">КЫЙМЫЛ</span>
           </div>
-          <div class="text-xs font-bold text-amber-900 text-right">Башкаруу<br>WASD / жебелер<br>Камчы: Space</div>
+          <button id="kb-touch-boost" type="button" onclick="activateKokBoruBoost()" class="crimson-btn kb-boost text-white shadow-lg shrink-0" style="width:auto;min-width:104px;min-height:52px;padding:10px 14px;font-size:14px;border-radius:16px;white-space:nowrap;flex:0 0 auto;touch-action:manipulation">⚡ КАМЧЫ</button>
         </div>
         <div class="hidden md:block text-center text-xs font-bold text-amber-900 mt-3">Башкаруу: WASD же жебелер · Камчы: Space</div>
         <div id="kb-result" class="hidden mt-4 rounded-2xl border-2 border-green-500 bg-green-50 p-4 text-center">
@@ -1335,7 +1337,7 @@
           <div class="virtual-joystick md:hidden" id="ku-joystick" role="application" aria-label="Кыргыз күрөш үчүн кыймыл джойстиги">
             <span class="virtual-joystick__knob" id="ku-joystick-knob"></span><span class="virtual-joystick__label">КЫЙМЫЛ</span>
           </div>
-          <button id="ku-move-button" onclick="tryKuroshMove()" class="crimson-btn kb-boost text-white shadow-lg shrink-0">ЫКМА</button>
+          <button id="ku-move-button" onclick="tryKuroshMove()" class="crimson-btn kb-boost text-white shadow-lg shrink-0" style="min-width:88px;min-height:88px;touch-action:manipulation">ЫКМА</button>
         </div>
         <div class="hidden md:block text-center text-xs font-bold text-amber-900 mt-3">Башкаруу: WASD же жебелер · Бир колду бошотуу / ыкма: Space</div>
         <div id="ku-result" class="hidden mt-4 rounded-2xl border-2 border-green-500 bg-green-50 p-4 text-center"><div id="ku-result-title" class="text-2xl font-black text-green-900">Оюн бүттү!</div><p id="ku-result-text" class="font-bold text-green-800 mt-1"></p><button onclick="replayKuroshGame()" class="green-btn text-white font-black px-6 py-3 rounded-xl mt-3">Дагы ойноо</button><button onclick="goToGamesMenu()" class="gold-btn text-amber-950 font-black px-6 py-3 rounded-xl mt-3 ml-2">Менюга кайтуу</button></div>
@@ -2684,7 +2686,7 @@
       const base=document.getElementById(elementId), knob=document.getElementById(knobId);
       if(!base||!knob||base.dataset.bound==='true') return;
       base.dataset.bound='true';
-      const travel=32, dirs=['up','down','left','right'];
+      const travel=64, dirs=['up','down','left','right'];
       const reset=event=>{if(event)event.preventDefault();dirs.forEach(d=>setDirection(d,false));knob.style.transform='translate(0px,0px)';};
       const move=event=>{const r=base.getBoundingClientRect();let dx=event.clientX-(r.left+r.width/2),dy=event.clientY-(r.top+r.height/2);const len=Math.hypot(dx,dy);if(len>travel){dx=dx/len*travel;dy=dy/len*travel;}knob.style.transform=`translate(${dx}px,${dy}px)`;const dead=8;setDirection('left',dx < -dead);setDirection('right',dx > dead);setDirection('up',dy < -dead);setDirection('down',dy > dead);};
       base.addEventListener('pointerdown',e=>{e.preventDefault();try{base.setPointerCapture(e.pointerId);}catch(err){}move(e);});
